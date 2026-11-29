@@ -6,6 +6,7 @@ public class DinoBasics : MonoBehaviour
 {
    private Rigidbody _rigidbody;
    [SerializeField]private float movingCooldownMin,movingCooldownMax,rotateCooldownMin,rotateCooldownMax,rotatingForce, movingForce;
+   [SerializeField] public int value;
    private void Awake()
    {
       _rigidbody = GetComponent<Rigidbody>();

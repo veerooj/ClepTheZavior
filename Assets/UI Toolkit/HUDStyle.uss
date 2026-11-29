@@ -1,0 +1,15 @@
+:root {
+}
+
+.DinoMoney {
+    font-size: 100px;
+    align-self: flex-end;
+    color: rgb(255, 177, 0);
+    -unity-text-align: middle-center;
+    align-items: stretch;
+}
+
+.DinoCount {
+    color: rgb(0, 255, 92);
+    font-size: 63px;
+}

@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using SkillTree;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -104,11 +106,21 @@ public class UIStatPanel : MonoBehaviour
         uIManager.RefreshAllButtons();
         UpdateUI();
     }
+
+    private IEnumerator MoneyLerp()
+    {
+        yield return new WaitForSeconds(0.1f);
+        if (uIManager.SkillManager != null)
+        {
+            dinoCoinsLabel.text = $"Dino Coins: {uIManager.SkillManager.dinoCoins}";
+        }
+        
+    }
     
     public void UpdateUI()
     {
         if (dinoCoinsLabel == null) return;
-
+        StartCoroutine(MoneyLerp());
         if (uIManager.SkillManager != null)
         {
             dinoCoinsLabel.text = $"Dino Coins: {uIManager.SkillManager.dinoCoins}";

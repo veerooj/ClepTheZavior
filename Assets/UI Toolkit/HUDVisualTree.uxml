@@ -1,0 +1,4 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/HUDStyle.uss?fileID=7433441132597879392&amp;guid=0dcb48ee6beb37146b7d699e77b7245d&amp;type=3#HUDStyle"/>
+    <ui:Label text="Money:" name="Money" class="DinoMoney" style="height: 92px; width: 447px; -unity-text-align: upper-right; white-space: nowrap; font-size: 53px;"/>
+</ui:UXML>

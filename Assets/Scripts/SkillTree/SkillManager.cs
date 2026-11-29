@@ -52,9 +52,9 @@ namespace SkillTree
             DontDestroyOnLoad(gameObject);
         }
 
-        public void GainDinoCoin() //this is placeholder until we get the dinos thingy 
+        public void GainDinoCoin(int value) //this is placeholder until we get the dinos thingy 
         {
-            _dinoCoins++;
+            _dinoCoins += value;
             OnDinoCoinsChanged?.Invoke();
         }
 
