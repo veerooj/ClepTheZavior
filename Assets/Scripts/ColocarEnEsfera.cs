@@ -1,9 +1,11 @@
 using UnityEngine;
 using UnityEditor;
-
+/*
 [InitializeOnLoad]
+*/
 public class ColocarEnEsfera
 {
+    /*
     static ColocarEnEsfera()
     {
         SceneView.duringSceneGui += OnSceneGUI;
@@ -36,4 +38,5 @@ public class ColocarEnEsfera
             }
         }
     }
+    */
 }
