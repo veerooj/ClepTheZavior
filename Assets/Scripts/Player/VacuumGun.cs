@@ -95,7 +95,6 @@ public class VacuumGun : MonoBehaviour
     }
     private void AttractObjects()
     {
-        Debug.Log("Attracting");
         for (int i = m_objectsBeingSucked.Count - 1; i >= 0; i--)
         {
             Rigidbody rb = m_objectsBeingSucked[i];

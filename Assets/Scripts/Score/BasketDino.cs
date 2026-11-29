@@ -17,12 +17,13 @@ public class BasketDino : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        other.GetComponent<GravityObject>()?.gameObject.SetActive(false);
+        //other.GetComponent<GravityObject>()?.gameObject.SetActive(false);
         if (other.GetComponent<DinoBasics>())
         {
             SkillManager.Instance.GainDinoCoin(other.GetComponent<DinoBasics>().value);
             if (_dinoMoneyLabel != null)
                 _dinoMoneyLabel.text = other.GetComponent<DinoBasics>().value.ToString();
+            Destroy(other.gameObject);
         }
     }
 }

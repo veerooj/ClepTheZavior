@@ -407,6 +407,7 @@ MonoBehaviour:
   rotateCooldownMax: 2
   rotatingForce: 0.2
   movingForce: 3
+  value: 0
 --- !u!114 &266984606608052812
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -421,7 +422,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GravityObject
   rotate: 0
   shouldrotate: 1
-  capacityCost: 1
+  capacityCost: 2
   timertoStand: 3
 --- !u!1 &8198743430173861499
 GameObject:
