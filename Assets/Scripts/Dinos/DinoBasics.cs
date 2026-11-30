@@ -7,6 +7,7 @@ public class DinoBasics : MonoBehaviour
    private Rigidbody _rigidbody;
    [SerializeField]private float movingCooldownMin,movingCooldownMax,rotateCooldownMin,rotateCooldownMax,rotatingForce, movingForce;
    [SerializeField] public int value;
+   private Coroutine coroutine;
    private void Awake()
    {
       _rigidbody = GetComponent<Rigidbody>();
@@ -14,14 +15,14 @@ public class DinoBasics : MonoBehaviour
    
    private void Start()
    {
-      StartCoroutine(Moving());
+      coroutine=StartCoroutine(Moving());
    }
    private IEnumerator Moving()
    {
       float rand = Random.Range(movingCooldownMin,movingCooldownMax);
       yield return new WaitForSeconds(rand);
       _rigidbody.AddForce(transform.forward * movingForce, ForceMode.Impulse);
-      StartCoroutine(Rotating());
+      coroutine= StartCoroutine(Rotating());
    }
 
    private IEnumerator Rotating()
@@ -30,12 +31,23 @@ public class DinoBasics : MonoBehaviour
       yield return new WaitForSeconds(rand);
       var randforce = Random.Range(-rotatingForce, rotatingForce);
       _rigidbody.AddTorque(transform.up * randforce, ForceMode.Impulse);
-      StartCoroutine(Moving());
+      coroutine=StartCoroutine(Moving());
    }
 
    public void OnStanding()
    {
-      StartCoroutine(Moving());
+      coroutine= StartCoroutine(Moving());
    }
-   
+
+   public void DinoSleep()
+   {
+      StopCoroutine(coroutine);
+      _rigidbody.isKinematic = true;
+   }
+
+   public void DinoWake()
+   {
+      StartCoroutine(Moving());
+      _rigidbody.isKinematic = false;
+   }
 }

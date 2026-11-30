@@ -77,6 +77,7 @@ public class VacuumGun : MonoBehaviour
             Rigidbody rb = col.attachedRigidbody;
 
             if (rb == null) continue;
+            if (rb.isKinematic) continue;
             if (!rb.gameObject.activeInHierarchy) continue;
             if (m_objectsBeingSucked.Contains(rb)) continue;
             if (m_storedObjects.Contains(rb)) continue;
@@ -138,15 +139,9 @@ public class VacuumGun : MonoBehaviour
                 continue;
             }
 
-            rb.AddForce(
-                direction.normalized * m_suctionForce,
-                ForceMode.Acceleration
-            );
-
-            rb.linearVelocity = Vector3.ClampMagnitude(
-                rb.linearVelocity,
-                m_suctionMaxSpeed
-            );
+            rb.AddForce(direction.normalized * m_suctionForce, ForceMode.Acceleration);
+            if (!rb.isKinematic)
+                rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, m_suctionMaxSpeed);
         }
     }
 
