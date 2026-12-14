@@ -72,38 +72,68 @@ public class Spawner : MonoBehaviour
         dino.GetComponent<DinoBasics>().enabled = true;
 
     }
+    
     private IEnumerator TreeDinoSpawn()
     {
         while (true)
         {
-            activeDinos.RemoveAll(dino => dino == null);
+            if (treeSprouts == null || treeSprouts.Length == 0)
+                yield break;
 
-            if (activeDinos.Count < num)
+            int randomSprout = Random.Range(0, treeSprouts.Length);
+            Transform sprout = treeSprouts[randomSprout];
+
+            Vector3 minScale = Vector3.one * 0.1f;
+            Vector3 maxScale = Vector3.one;
+
+            sprout.localScale = minScale;
+
+            float time = 0f;
+
+            while (time < growDuration)
             {
-                for (int i = 0; i < treeSprouts.Length; i++)
-                {
-                    if (activeDinos.Count >= num)
-                        break;
+                time += Time.deltaTime;
 
-                    GameObject dino = activeDinos.Find(d => d != null &&!d.activeInHierarchy);
+                float t = Mathf.Clamp01(time / growDuration);
 
-                    if (dino == null)
-                    {
-                        int rand = Random.Range(0, prefab.Length);
+                sprout.localScale = Vector3.Lerp(minScale, maxScale, t);
 
-                        dino.GetComponent<DinoBasics>()?.DinoSleep();
-                        activeDinos.Add(dino);
-                    }
-
-                    yield return StartCoroutine(GrowDino(dino, treeSprouts[i]));
-
-                    yield return new WaitForSeconds(growDelay);
-                }
+                yield return null;
             }
 
-            yield return new WaitForSeconds(delay);
+            sprout.localScale = maxScale;
+
+            int rand = Random.Range(0, prefab.Length);
+
+            GameObject dino = Instantiate(prefab[rand], sprout.position, sprout.rotation);
+
+            Rigidbody rb = dino.GetComponent<Rigidbody>();
+
+            if (rb != null)
+            {
+                rb.AddForce(sprout.forward * 5f + Vector3.up * 3f, ForceMode.Impulse);
+            }
+
+            time = 0f;
+
+            while (time < growDuration)
+            {
+                time += Time.deltaTime;
+
+                float t = Mathf.Clamp01(time / growDuration);
+
+                sprout.localScale = Vector3.Lerp(maxScale, minScale, t * 5);
+
+                yield return null;
+            }
+
+            sprout.localScale = minScale;
+
+            yield return new WaitForSeconds(delayTree);
         }
     }
+
+    
 
     private IEnumerator VolcanoDinoSpawn()
     {
