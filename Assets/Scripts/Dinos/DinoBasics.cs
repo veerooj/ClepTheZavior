@@ -41,13 +41,17 @@ public class DinoBasics : MonoBehaviour
 
    public void DinoSleep()
    {
-      StopCoroutine(coroutine);
+      if (coroutine != null)
+         StopCoroutine(coroutine);
       _rigidbody.isKinematic = true;
+      gameObject.layer = 0;
    }
 
    public void DinoWake()
    {
-      StartCoroutine(Moving());
       _rigidbody.isKinematic = false;
+      gameObject.layer = 7;
+      StartCoroutine(Moving());
+
    }
 }

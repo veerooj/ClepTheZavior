@@ -63,11 +63,7 @@ public class VacuumGun : MonoBehaviour
         if (GetCurrentCapacity() >= m_maxCapacity)
             return;
 
-        Collider[] objects = Physics.OverlapSphere(
-            m_suctionPoint.position,
-            m_suctionRadius,
-            m_suckableLayer
-        );
+        Collider[] objects = Physics.OverlapSphere(m_suctionPoint.position, m_suctionRadius, m_suckableLayer);
 
         foreach (Collider col in objects)
         {
@@ -75,9 +71,8 @@ public class VacuumGun : MonoBehaviour
                 break;
 
             Rigidbody rb = col.attachedRigidbody;
-
             if (rb == null) continue;
-            if (rb.isKinematic) continue;
+            DinoBasics dino =  rb.GetComponent<DinoBasics>();
             if (!rb.gameObject.activeInHierarchy) continue;
             if (m_objectsBeingSucked.Contains(rb)) continue;
             if (m_storedObjects.Contains(rb)) continue;
@@ -99,7 +94,6 @@ public class VacuumGun : MonoBehaviour
         for (int i = m_objectsBeingSucked.Count - 1; i >= 0; i--)
         {
             Rigidbody rb = m_objectsBeingSucked[i];
-
             if (rb == null)
             {
                 m_objectsBeingSucked.RemoveAt(i);
@@ -197,7 +191,6 @@ public class VacuumGun : MonoBehaviour
         doingSomething = true;
         if (m_suction.activeInHierarchy) return;
         m_suction.SetActive(true);
-        Debug.Log("Se activa");
     }
 
     private void OnSuckCancelled()

@@ -77,7 +77,6 @@ public class DinoTrap : MonoBehaviour
 
    private void GoDown()
    {
-      Debug.Log("AAA");
       dinoTrapped.DinoSleep();
       dinoTrapped.transform.SetParent(head);
       dinoTrapped.transform.position = head.position;

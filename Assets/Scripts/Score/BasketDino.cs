@@ -17,6 +17,7 @@ public class BasketDino : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+
         //other.GetComponent<GravityObject>()?.gameObject.SetActive(false);
         if (other.GetComponent<DinoBasics>())
         {

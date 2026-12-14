@@ -54,6 +54,7 @@ namespace SkillTree
 
         public void GainDinoCoin(int value) //this is placeholder until we get the dinos thingy 
         {
+            Debug.Log("Gaining dino coin" + value);
             _dinoCoins += value;
             OnDinoCoinsChanged?.Invoke();
         }

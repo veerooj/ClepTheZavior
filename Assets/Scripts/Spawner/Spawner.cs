@@ -6,40 +6,121 @@ using Random = UnityEngine.Random;
 
 public class Spawner : MonoBehaviour
 {
+    private enum Types
+    {
+        Tree,
+        Volcano,
+        Egg
+    }
+    [SerializeField] private Types type;
     [SerializeField] private GameObject[] prefab;
-    [SerializeField] private Transform referencePosition;
     [SerializeField] private float delay;
     [SerializeField] private int num;
-
-    public List<GameObject> myList = new List<GameObject>();
+    [Header("Volcano")]
+    [SerializeField] private Transform referencePosition;
+    [Header("Tree")]
+    [SerializeField] private Transform[] treeSprouts;
+    [SerializeField] private float delayTree;
+    [SerializeField] private float growDuration;
+    [SerializeField] private float growDelay;
+    public List<GameObject> activeDinos = new List<GameObject>();
 
     private Coroutine coroutine;
 
     private void Start()
     {
-        coroutine = StartCoroutine(DinoSpawn());
+        switch (type)
+        {
+            case Types.Tree:
+                coroutine = StartCoroutine(TreeDinoSpawn());
+                break;
+            case Types.Volcano:
+                coroutine = StartCoroutine(VolcanoDinoSpawn());
+                break;
+            case Types.Egg:
+                
+                break;
+        }
     }
+    private IEnumerator GrowDino(GameObject dino, Transform spawnPoint)
+    {
+        dino.transform.position = spawnPoint.position;
+        dino.transform.rotation = spawnPoint.rotation;
 
-    private IEnumerator DinoSpawn()
+        dino.SetActive(true);
+
+        Rigidbody rb = dino.GetComponent<Rigidbody>();
+        Vector3 finalScale = dino.transform.localScale;
+
+        dino.transform.localScale = Vector3.zero;
+
+        float time = 0f;
+
+        while (time < growDuration)
+        {
+            time += Time.deltaTime;
+
+            float t = Mathf.Clamp01(time / growDuration);
+
+            dino.transform.localScale = Vector3.Lerp(Vector3.zero, finalScale, t);
+
+            yield return null;
+        }
+
+        dino.transform.localScale = finalScale;
+        dino.GetComponent<DinoBasics>()?.DinoWake();
+        dino.GetComponent<DinoBasics>().enabled = true;
+
+    }
+    private IEnumerator TreeDinoSpawn()
     {
         while (true)
         {
-            myList.RemoveAll(dino => dino == null);
-            if (myList.Count < num)
+            activeDinos.RemoveAll(dino => dino == null);
+
+            if (activeDinos.Count < num)
             {
-                GameObject dino = myList.Find(d => !d.activeInHierarchy);
+                for (int i = 0; i < treeSprouts.Length; i++)
+                {
+                    if (activeDinos.Count >= num)
+                        break;
+
+                    GameObject dino = activeDinos.Find(d => d != null &&!d.activeInHierarchy);
+
+                    if (dino == null)
+                    {
+                        int rand = Random.Range(0, prefab.Length);
+
+                        dino.GetComponent<DinoBasics>()?.DinoSleep();
+                        activeDinos.Add(dino);
+                    }
+
+                    yield return StartCoroutine(GrowDino(dino, treeSprouts[i]));
+
+                    yield return new WaitForSeconds(growDelay);
+                }
+            }
+
+            yield return new WaitForSeconds(delay);
+        }
+    }
+
+    private IEnumerator VolcanoDinoSpawn()
+    {
+        while (true)
+        {
+            activeDinos.RemoveAll(dino => dino == null);
+            if (activeDinos.Count < num)
+            {
+                GameObject dino = activeDinos.Find(d => !d.activeInHierarchy);
 
                 if (dino == null)
                 {
                     int rand = Random.Range(0, prefab.Length);
 
-                    dino = Instantiate(
-                        prefab[rand],
-                        referencePosition.position,
-                        Quaternion.identity
-                    );
-
-                    myList.Add(dino);
+                    dino = Instantiate(prefab[rand], referencePosition.position, Quaternion.identity);
+                    dino.GetComponent<DinoBasics>().enabled=false;
+                    activeDinos.Add(dino);
                 }
 
                 dino.transform.position = referencePosition.position;
@@ -57,10 +138,7 @@ public class Spawner : MonoBehaviour
                     rb.linearVelocity = Vector3.zero;
                     rb.angularVelocity = Vector3.zero;
 
-                    rb.AddForce(
-                        new Vector3(randAngle, rand2, randAngle2),
-                        ForceMode.Impulse
-                    );
+                    rb.AddForce(new Vector3(randAngle, rand2, randAngle2), ForceMode.Impulse);
                 }
             }
 
