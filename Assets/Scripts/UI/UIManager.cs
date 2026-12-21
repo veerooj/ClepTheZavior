@@ -100,11 +100,15 @@ public class UIManager : MonoBehaviour
             Debug.LogWarning($"No se encontró el contenedor '{containerName}' en el UXML.");
             return;
         }
+        string tiersEncontrados = string.Join(", ", skills.ConvertAll(s => $"{s.skillName}(T{s.skillTier})"));
+        Debug.Log($"Rama [{containerName}] -> {skills.Count} skills: {tiersEncontrados}");
         container.Clear();
 
         foreach (ScriptableSkill skill in skills)
         {
             VisualElement buttonInstance = uiSkillButton.Instantiate();
+            buttonInstance.style.flexShrink = 1;
+            buttonInstance.style.maxHeight = new Length(100f / Mathf.Max(1, skills.Count), LengthUnit.Percent);
             Button b = buttonInstance.Q<Button>("SkillBtn");
 
             if (b == null)

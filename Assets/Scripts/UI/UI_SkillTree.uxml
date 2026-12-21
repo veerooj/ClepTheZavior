@@ -6,27 +6,27 @@
             
             <!-- DINOS (50% x 50%) -->
             <ui:VisualElement name="Dinos" style="width: 50%; height: 50%; flex-direction: row; padding: 10px; background-color: rgb(255, 254, 198);">
-                <ui:VisualElement name="DinoParty" style="flex-grow: 1; align-items: center;"/>
-                <ui:VisualElement name="DinCoin" style="flex-grow: 1; align-items: center;"/>
-                <ui:VisualElement name="24kDino" style="flex-grow: 1; align-items: center;"/>
+                <ui:VisualElement name="DinoParty" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
+                <ui:VisualElement name="DinCoin" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
+                <ui:VisualElement name="24kDino" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
             </ui:VisualElement>
 
             <!-- PLAYER (50% x 50%) -->
             <ui:VisualElement name="Player" style="width: 50%; height: 50%; flex-direction: row; padding: 10px; background-color: rgb(175, 255, 181);">
-                <ui:VisualElement name="ZoubleJump" style="flex-grow: 1; align-items: center;"/>
-                <ui:VisualElement name="ZetPack" style="flex-grow: 1; align-items: center;"/>
-                <ui:VisualElement name="ClepRescue" style="flex-grow: 1; align-items: center;"/>
+                <ui:VisualElement name="ZoubleJump" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
+                <ui:VisualElement name="ZetPack" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
+                <ui:VisualElement name="ClepRescue" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
             </ui:VisualElement>
 
             <!-- GUN (50% x 50%) -->
             <ui:VisualElement name="Gun" style="width: 50%; height: 50%; flex-direction: row; padding: 10px; background-color: rgb(112, 156, 249);">
-                <ui:VisualElement name="Capazity_1_4" style="flex-grow: 1; align-items: center;"/>
-                <ui:VisualElement name="Capazity_5_8" style="flex-grow: 1; align-items: center;"/>
+                <ui:VisualElement name="Capazity_1_4" style="width: 50%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
+                <ui:VisualElement name="Capazity_5_8" style="width: 50%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
             </ui:VisualElement>
 
             <!-- DOME (50% x 50%) -->
             <ui:VisualElement name="Dome" style="width: 50%; height: 50%; flex-direction: row; padding: 10px; background-color: rgb(176, 176, 176);">
-                <ui:VisualElement name="ZaveThem" style="flex-grow: 1; align-items: center;"/>
+                <ui:VisualElement name="ZaveThem" style="width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
             </ui:VisualElement>
 
         </ui:VisualElement>
