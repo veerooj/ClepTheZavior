@@ -57,6 +57,7 @@ public class PlayerMovement : MonoBehaviour
             if (playerCamera != null)
                 cameraTransform = playerCamera.transform;
         }
+        Cursor.lockState = CursorLockMode.Locked;
     }
 
     private void Update()

@@ -72,12 +72,12 @@ public class DinoTrap : MonoBehaviour
    {
       StartCoroutine(Stun());
       headCollider.enabled = false;
-      dinoTrapped.DinoWake();
+      if (dinoTrapped != null)
+         dinoTrapped.DinoWake();
    }
 
    private void GoDown()
    {
-      Debug.Log("AAA");
       dinoTrapped.DinoSleep();
       dinoTrapped.transform.SetParent(head);
       dinoTrapped.transform.position = head.position;
