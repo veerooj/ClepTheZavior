@@ -72,7 +72,8 @@ public class DinoTrap : MonoBehaviour
    {
       StartCoroutine(Stun());
       headCollider.enabled = false;
-      dinoTrapped.DinoWake();
+      if (dinoTrapped != null)
+         dinoTrapped.DinoWake();
    }
 
    private void GoDown()
