@@ -25,25 +25,19 @@ public class UIStatPanel : MonoBehaviour
     private void OnEnable()
     {
         if (uIManager != null)
-        {
             uIManager.OnSkillSelected += UpdateUI;
-            if (uIManager.SkillManager != null)
-            {
-                uIManager.SkillManager.OnDinoCoinsChanged += UpdateUI;
-            }
-        }
+
+        if (SkillManager.Instance != null)
+            SkillManager.Instance.OnDinoCoinsChanged += UpdateUI;
     }
 
     private void OnDisable()
     {
         if (uIManager != null)
-        {
             uIManager.OnSkillSelected -= UpdateUI;
-            if (uIManager.SkillManager != null)
-            {
-                uIManager.SkillManager.OnDinoCoinsChanged -= UpdateUI;
-            }
-        }
+
+        if (SkillManager.Instance != null)
+            SkillManager.Instance.OnDinoCoinsChanged -= UpdateUI;
     }
 
     private void Start()
@@ -156,18 +150,18 @@ public class UIStatPanel : MonoBehaviour
             buyButton.SetEnabled(false);
             notEnoughTextLabel.style.display = DisplayStyle.None;
         }
-        else if (!canAfford)
-        {
-            buyButton.text = "BUY SKILL";
-            buyButton.SetEnabled(false);
-            notEnoughTextLabel.text = "Not enough coins";
-            notEnoughTextLabel.style.display = DisplayStyle.Flex;
-        }
         else if (!preReqsMet)
         {
             buyButton.text = "LOCKED";
             buyButton.SetEnabled(false);
             notEnoughTextLabel.text = "Prerequisites not met";
+            notEnoughTextLabel.style.display = DisplayStyle.Flex;
+        }
+        else if (!canAfford)
+        {
+            buyButton.text = "BUY SKILL";
+            buyButton.SetEnabled(false);
+            notEnoughTextLabel.text = "Not enough coins";
             notEnoughTextLabel.style.display = DisplayStyle.Flex;
         }
         else

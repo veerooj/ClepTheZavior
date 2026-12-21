@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
 using TMPro;
+using SkillTree;
 
 public class VacuumGun : MonoBehaviour
 {
@@ -43,6 +44,10 @@ public class VacuumGun : MonoBehaviour
     {
         if (m_raycastSpot == null && Camera.main != null)
             m_raycastSpot = Camera.main.transform;
+        if (SkillManager.Instance != null)
+        {
+            m_maxCapacity += Mathf.RoundToInt(SkillManager.Instance.gunCapacity);
+        }
         UIRefresh();
     }
 

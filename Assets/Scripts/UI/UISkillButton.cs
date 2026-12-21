@@ -9,6 +9,7 @@ public class UISkillButton
         private Button button;
         public ScriptableSkill _skill;
         private bool _isUnlocked;
+        private bool _preReqsMet;
         private bool _isHovered;
         private bool _isSelected;
         
@@ -51,6 +52,7 @@ public class UISkillButton
         public void VisualState(bool isUnlocked, bool preReqsMet)
         {
             _isUnlocked = isUnlocked;
+            _preReqsMet = preReqsMet;
             ApplyVisuals();
         }
         
@@ -64,7 +66,12 @@ public class UISkillButton
         {
             if (_isUnlocked || _isSelected)
             {
-                button.style.opacity = 1f; // Si está comprada o seleccionada, alfa a 1
+                button.style.opacity = 1f; 
+            }
+            else if (_preReqsMet)
+            {
+                // Disponible para comprar: más visible que las bloqueadas
+                button.style.opacity = _isHovered ? 0.85f : 0.70f;
             }
             else
             {
@@ -80,6 +87,10 @@ public class UISkillButton
             else if (_isUnlocked)
             {
                 borderColor = Color.green; 
+            }
+            else if (_preReqsMet)
+            {
+                borderColor = new Color(0.8f, 0.8f, 0.8f);
             }
 
             button.style.borderTopColor = new StyleColor(borderColor);

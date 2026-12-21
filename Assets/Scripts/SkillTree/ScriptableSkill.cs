@@ -26,10 +26,13 @@ namespace SkillTree
         {
             if (skillName == "") skillName = name;
             
+            if (SkillPrerequisites != null)
+                SkillPrerequisites.RemoveAll(p => p == null);
+
             sector = GetSectorFromBranch(branch);
             if (UpgradeData.Count == 0) return;
             if (overwriteDescription) return;
-       
+
             GenerateDescription();
 
         }

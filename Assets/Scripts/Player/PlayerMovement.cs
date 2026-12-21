@@ -1,4 +1,6 @@
 
+using System;
+using SkillTree;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -7,6 +9,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("References")]
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private Transform planetCenter;
+    private SkillManager _skillManager;
 
     [Header("Movement")]
     [SerializeField, Range(1f, 10f)]
@@ -21,6 +24,8 @@ public class PlayerMovement : MonoBehaviour
     [Header("Jump")]
     [SerializeField] private float jumpForce = 7f;
     [SerializeField] private int jumpBufferFrames = 10;
+    private bool _hasDoubleJump;
+    private int _jumpsLeft;
 
     [Header("Ground Check")]
     [SerializeField] private float groundCheckDistance = 0.2f;
@@ -58,6 +63,14 @@ public class PlayerMovement : MonoBehaviour
                 cameraTransform = playerCamera.transform;
         }
         Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    private void Start()
+    {
+        if (_skillManager != null)
+        {
+            _hasDoubleJump = SkillManager.Instance.isDoubleJump;
+        }
     }
 
     private void Update()
@@ -137,10 +150,26 @@ public class PlayerMovement : MonoBehaviour
         if (!_isGrounded || !_jumpRequested)
             return;
 
-        _jumpRequested = false;
-        _jumpBufferFrameCount = 0;
+        if (_isGrounded)
+        {
+            _jumpRequested = false;
+            _jumpBufferFrameCount = 0;
+            _jumpsLeft = _hasDoubleJump ? 1 : 0;
+            _rb.AddForce(upDirection * jumpForce, ForceMode.VelocityChange);
+        }
+        else if (_jumpsLeft > 0)
+        {
+            _jumpRequested = false;
+            _jumpBufferFrameCount = 0;
+            _jumpsLeft--;
+            
+            Vector3 radialVel = Vector3.Project(_rb.linearVelocity, upDirection);
+            _rb.linearVelocity -= radialVel;
 
-        _rb.AddForce(upDirection * jumpForce, ForceMode.VelocityChange);
+            _rb.AddForce(upDirection * jumpForce, ForceMode.VelocityChange);
+        }
+        
+        
     }
 
     private void UpdateJumpBuffer()
