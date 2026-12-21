@@ -120,7 +120,20 @@ namespace SkillTree
 
         public bool PreReqsMet(ScriptableSkill skill)
         {
-            return skill.SkillPrerequisites.Count==0 || skill.SkillPrerequisites.All(_unlockedSkills.Contains);
+            if (skill == null) return false;
+            
+            if (skill.SkillPrerequisites == null || skill.SkillPrerequisites.Count == 0)
+                return true;
+            
+            foreach (ScriptableSkill prereq in skill.SkillPrerequisites)
+            {
+                if (prereq == null) continue;
+
+                if (!_unlockedSkills.Contains(prereq))
+                    return false;
+            }
+
+            return true;
         }
 
         private void ModifyStat(ref float stat, UpgradeData data)

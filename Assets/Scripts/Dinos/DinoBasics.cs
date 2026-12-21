@@ -1,13 +1,22 @@
 using System.Collections;
 using System.Collections.Generic;
+using SkillTree;
 using UnityEngine;
 
 public class DinoBasics : MonoBehaviour
 {
+   [Header("Refs")]
+   private SkillManager _skillManager;
    private Rigidbody _rigidbody;
    [SerializeField]private float movingCooldownMin,movingCooldownMax,rotateCooldownMin,rotateCooldownMax,rotatingForce, movingForce;
    [SerializeField] public int value;
+   
+   [Header("Golden Dino")]
+   [SerializeField] private int goldenMultiplier = 3; 
+   private bool _isGolden;
+   
    private Coroutine coroutine;
+   
    private void Awake()
    {
       _rigidbody = GetComponent<Rigidbody>();
@@ -15,8 +24,27 @@ public class DinoBasics : MonoBehaviour
    
    private void Start()
    {
+      ApplySkillTreeStats();
       coroutine=StartCoroutine(Moving());
    }
+
+   private void ApplySkillTreeStats()
+   {
+      if (_skillManager != null)
+      {
+         value += Mathf.RoundToInt(SkillManager.Instance.dinoValue);
+         if (SkillManager.Instance.dinoGoldenChance > 0f)
+         {
+            float roll = Random.Range(0f, 100f);
+            if (roll <= SkillManager.Instance.dinoGoldenChance)
+            {
+               _isGolden = true;
+               value *= goldenMultiplier;
+            }
+         }
+      }
+   }
+
    private IEnumerator Moving()
    {
       float rand = Random.Range(movingCooldownMin,movingCooldownMax);

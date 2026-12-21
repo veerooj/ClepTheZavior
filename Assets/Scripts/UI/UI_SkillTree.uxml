@@ -42,10 +42,18 @@
                 <ui:Label text="Cost: 0" name="SkillCost" style="font-size: 20px; -unity-font-style: bold; -unity-text-align: middle-center;"/>
             </ui:VisualElement>
 
-            <!-- COMPRAR (40%) -->
-            <ui:VisualElement name="BuyPanel" style="height: 40%; width: 100%; padding: 15px; justify-content: center; align-items: center;">
-                <ui:Button text="BUY SKILL" name="BuyButton" style="width: 70%; height: 50px; font-size: 20px; -unity-font-style: bold; margin-bottom: 10px;"/>
-                <ui:Label text="Not enough coins" name="NotEnoughText" style="font-size: 14px; color: rgb(200, 30, 30); -unity-text-align: middle-center;"/>
+            <!-- COMPRAR Y SIGUIENTE RONDA (40%) -->
+            <ui:VisualElement name="BuyPanel" style="height: 40%; width: 100%; padding: 15px; justify-content: space-between; align-items: center;">
+    
+                <!-- Zona superior: Comprar skill -->
+                <ui:VisualElement style="width: 100%; align-items: center; justify-content: center; flex-grow: 1;">
+                    <ui:Button text="BUY SKILL" name="BuyButton" style="width: 70%; height: 50px; font-size: 20px; -unity-font-style: bold; margin-bottom: 8px;"/>
+                    <ui:Label text="Not enough coins" name="NotEnoughText" style="font-size: 14px; color: rgb(200, 30, 30); -unity-text-align: middle-center;"/>
+                </ui:VisualElement>
+
+                <!-- Zona inferior: Siguiente ronda -->
+                <ui:Button text="NEXT ROUND" name="NextRoundButton" style="width: 70%; height: 48px; font-size: 18px; -unity-font-style: bold; background-color: rgb(65, 175, 80); color: rgb(255, 255, 255); border-radius: 6px;"/>
+
             </ui:VisualElement>
 
         </ui:VisualElement>

@@ -29,11 +29,16 @@ public class UIManager : MonoBehaviour
     private void Awake()
     {
         uiDocument = GetComponent<UIDocument>();
-        skillManager = FindFirstObjectByType<SkillManager>();
+        skillManager = SkillManager.Instance != null 
+            ? SkillManager.Instance 
+            : FindFirstObjectByType<SkillManager>();
     }
     
     private void OnEnable()
     {
+        if (skillManager == null)
+            skillManager = SkillManager.Instance;
+        
         UISkillButton.OnSkillButtonClick += SelectSkill;
         if (skillManager != null)
         {
