@@ -33,13 +33,13 @@ public class DinoTrap : MonoBehaviour
    {
       if (state == State.Down)
       {
-         desiredHeight = Mathf.Lerp(desiredHeight, downReference.y, Time.deltaTime * 10);
+         desiredHeight = Mathf.MoveTowards(desiredHeight, downReference.y, Time.deltaTime * 10);
          head.position = new Vector3(head.position.x, desiredHeight, head.position.z);
          if (Math.Abs(desiredHeight - downReference.y) < 1)
             GoDown();
       }
       else if (state == State.Up)
-      {
+      { 
             desiredHeight = Mathf.Lerp(desiredHeight, upReference.y, Time.deltaTime * 10);
             head.position = new Vector3(head.position.x, desiredHeight, head.position.z);
       }
@@ -78,9 +78,16 @@ public class DinoTrap : MonoBehaviour
 
    private void GoDown()
    {
+      if (dinoTrapped == null)
+      {
+         GoUp();
+         return;
+      }
+
       dinoTrapped.DinoSleep();
       dinoTrapped.transform.SetParent(head);
       dinoTrapped.transform.position = head.position;
+
       GoUp();
    }
 }
