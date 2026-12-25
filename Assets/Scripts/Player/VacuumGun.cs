@@ -23,7 +23,10 @@ public class VacuumGun : MonoBehaviour
     [Header("Inventory")]
     public int m_maxCapacity = 10;
     private int m_currentCapacity;
-
+    [Header("Cooldown")]
+    [SerializeField] private float m_overflowCooldown = 3f;
+    private bool m_isOverflowing = false;
+    private bool m_isOnCooldown = false;
     [Header("Ejection")]
     public float m_ejectForce = 15f;
 
@@ -129,10 +132,20 @@ public class VacuumGun : MonoBehaviour
 
                     m_currentCapacity += cost;
                     m_storedObjects.Add(rb);
-                if (m_currentCapacity > m_maxCapacity)
-                {
-                    StartCoroutine(WaitBetweenLaunch(m_maxCapacity));
-                }
+                    if (rb.gameObject.activeInHierarchy)
+                    {
+                        m_storedObjects.RemoveAt(i);
+                        continue;
+                    }
+
+                    if (m_currentCapacity > m_maxCapacity && !m_isOverflowing)
+                    {
+                        m_isOverflowing = true;
+                        m_isSucking = false;
+                        doingSomething = true;
+                        m_suction.SetActive(false);
+                        StartCoroutine(WaitBetweenLaunch(m_maxCapacity));
+                    }
 
                 UIRefresh();
                 continue;
@@ -147,14 +160,18 @@ public class VacuumGun : MonoBehaviour
     private void UIRefresh()
     {
         m_text.text = m_currentCapacity+"/"+ m_maxCapacity;
-        if (m_currentCapacity == m_maxCapacity)
+        if (m_isOnCooldown)
+        {
+            m_text.color = Color.crimson;
+            m_text.text = "X-X";
+        }
+        else if (m_currentCapacity == m_maxCapacity)
         {
             m_text.color = Color.crimson;
             m_text.fontSize = 28;
             m_text.text = "Full!";
         }
-
-        if (m_currentCapacity > m_maxCapacity)
+        else if (m_currentCapacity > m_maxCapacity)
         {
             m_text.color = Color.red;
             m_text.fontSize = 37;
@@ -191,7 +208,7 @@ public class VacuumGun : MonoBehaviour
     
     private void OnSuckPerformed()
     {
-        if (doingSomething) return;
+        if (doingSomething || m_isOnCooldown|| m_isOverflowing) return;
         m_isSucking = true;
         doingSomething = true;
         if (m_suction.activeInHierarchy) return;
@@ -207,12 +224,11 @@ public class VacuumGun : MonoBehaviour
         }
         doingSomething = false;
         m_suction.SetActive(false);
-        Debug.Log("Se desactiva");
     }
 
     private void OnFirePerformed()
     {
-        if (doingSomething) return;
+        if (doingSomething|| m_isOnCooldown|| m_isOverflowing) return;
         m_fireCoroutine = StartCoroutine(WaitBetweenLaunch(0));
         doingSomething = true;
     }
@@ -298,11 +314,24 @@ public class VacuumGun : MonoBehaviour
         if (desiredInt != 0)
         {
             yield return new WaitForSeconds(1);
+            m_isOnCooldown = true;
         }
+
         while (m_currentCapacity > desiredInt)
         {
             Eject();
             yield return new WaitForSeconds(0.1f);
+        }
+
+        if (desiredInt != 0)
+        {
+            UIRefresh();
+            yield return new WaitForSeconds(m_overflowCooldown);
+            m_isOnCooldown = false;
+            m_isOverflowing = false;
+            doingSomething = false;
+            UIRefresh();
+
         }
     }
 }

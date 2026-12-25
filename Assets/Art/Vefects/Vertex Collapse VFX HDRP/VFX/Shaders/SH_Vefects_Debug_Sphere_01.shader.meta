@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 8b315842439e5ca47ae592f81dba3d7e
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 445522
+  packageName: Vertex Collapse - HDRP
+  packageVersion: 1.0.0
+  assetPath: Assets/Vefects/Vertex Collapse VFX HDRP/VFX/Shaders/SH_Vefects_Debug_Sphere_01.shader
+  uploadId: 1087560

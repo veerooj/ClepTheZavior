@@ -1,86 +1,153 @@
-using System;
+
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class DinoTrap : MonoBehaviour
 {
-   private enum State
-   {
-      Up,
-      Down,
-      Stun,
-      Waiting
-   }
-   private State state = State.Waiting;
-   //[SerializeField]private Transform trap;
-   [SerializeField]private Transform head;
-   [SerializeField] private float stunTime;
-   private Collider headCollider;
-   private Vector3 upReference;
-   private Vector3 downReference;
-   private bool canCollide;
-   private float desiredHeight;
-   private DinoBasics dinoTrapped;
-   private void Start()
-   {
-      upReference = head.position;
-      downReference = transform.position;
-      headCollider = head.GetComponent<Collider>();
-   }
+    private static readonly int State1 = Animator.StringToHash("state");
 
-   private void Update()
-   {
-      if (state == State.Down)
-      {
-         desiredHeight = Mathf.Lerp(desiredHeight, downReference.y, Time.deltaTime * 10);
-         head.position = new Vector3(head.position.x, desiredHeight, head.position.z);
-         if (Math.Abs(desiredHeight - downReference.y) < 1)
-            GoDown();
-      }
-      else if (state == State.Up)
-      {
-            desiredHeight = Mathf.Lerp(desiredHeight, upReference.y, Time.deltaTime * 10);
+    private enum State
+    {
+        Up,
+        Down,
+        Stun,
+        Ready,
+        Waiting
+    }
+
+    private State state = State.Ready;
+    [SerializeField] private Transform head;
+    [SerializeField] private float stunTime = 2f;
+    [SerializeField] private float moveSpeed = 10f;
+
+    private Collider headCollider;
+    private Vector3 upReference;
+    private Vector3 downReference;
+
+    private float desiredHeight;
+    private DinoBasics dinoTrapped;
+    private Animator animator;
+
+    private Transform originalParent;
+
+    private void Start()
+    {
+        if (head == null)
+        {
+            enabled = false;
+            return;
+        }
+
+        upReference = head.position;
+        downReference = transform.position;
+        desiredHeight = head.position.y;
+
+        headCollider = head.GetComponent<Collider>();
+        animator = head.GetComponent<Animator>();
+        animator.GetInteger(State1);
+
+    }
+
+    private void Update()
+    {
+        if (state == State.Down)
+        {
+            desiredHeight = Mathf.MoveTowards(desiredHeight, downReference.y, moveSpeed * Time.deltaTime);
+
             head.position = new Vector3(head.position.x, desiredHeight, head.position.z);
-      }
-   }
 
-   private IEnumerator Stun()
-   {
-      state = State.Stun;
-      yield return new WaitForSeconds(stunTime);
-      state = State.Waiting;
-   }
+            if (Mathf.Approximately(desiredHeight, downReference.y))
+                GoDown();
+        }
+        else if (state == State.Up)
+        {
+            desiredHeight = Mathf.MoveTowards(desiredHeight, upReference.y, moveSpeed * Time.deltaTime);
 
-   private void OnTriggerEnter(Collider other)
-   {
-      if (other.gameObject.GetComponent<DinoBasics>() && state == State.Waiting)
-      {
-         dinoTrapped = other.gameObject.GetComponent<DinoBasics>();
-         state = State.Down;
-      }
-   }
+            head.position = new Vector3(head.position.x, desiredHeight, head.position.z);
 
-   private void GoUp()
-   {
-      state = State.Up;
-     headCollider.enabled = true;
-     
-   }
+            if (Mathf.Approximately(desiredHeight, upReference.y))
+            {
+                state = State.Waiting;
 
-   public void Release()
-   {
-      StartCoroutine(Stun());
-      headCollider.enabled = false;
-      if (dinoTrapped != null)
-         dinoTrapped.DinoWake();
-   }
+                if (animator != null)
+                    animator.SetInteger(State1, 2);
+            }
+        }
+    }
 
-   private void GoDown()
-   {
-      dinoTrapped.DinoSleep();
-      dinoTrapped.transform.SetParent(head);
-      dinoTrapped.transform.position = head.position;
-      GoUp();
-   }
+    private IEnumerator Stun()
+    {
+        state = State.Stun;
+        
+        animator.SetInteger(State1, 3);
+
+        yield return new WaitForSeconds(stunTime);
+
+        state = State.Ready;
+        animator.SetInteger(State1, 0);
+
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (state != State.Ready)
+            return;
+
+        DinoBasics dino = other.GetComponentInParent<DinoBasics>();
+
+        if (dino == null)
+            return;
+
+        dinoTrapped = dino;
+        originalParent = dino.transform.parent;
+
+        state = State.Down;
+        animator.SetInteger(State1, 1);
+        if (headCollider != null)
+            headCollider.enabled = false;
+    }
+
+    private void GoUp()
+    {
+        state = State.Up;
+
+        if (headCollider != null)
+            headCollider.enabled = true;
+    }
+
+    private void GoDown()
+    {
+        if (dinoTrapped == null)
+        {
+            GoUp();
+            return;
+        }
+
+        dinoTrapped.DinoSleep();
+
+        dinoTrapped.transform.SetParent(head);
+        dinoTrapped.transform.position = head.position;
+
+        GoUp();
+    }
+
+    public void Release()
+    {
+        if (state != State.Waiting)
+            return;
+
+        if (dinoTrapped != null)
+        {
+            dinoTrapped.transform.SetParent(originalParent);
+            dinoTrapped.DinoWake();
+
+            dinoTrapped = null;
+            originalParent = null;
+        }
+
+        if (headCollider != null)
+            headCollider.enabled = false;
+
+        StartCoroutine(Stun());
+    }
 }

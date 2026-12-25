@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 3164e40a0ddab8da0eb4f756fce18c3c
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 445522
+  packageName: Vertex Collapse - HDRP
+  packageVersion: 1.0.0
+  assetPath: Assets/Vefects/Vertex Collapse VFX HDRP/VFX/Scripts/SC_Vefects_Vertex_Collapser.cs
+  uploadId: 1087560
