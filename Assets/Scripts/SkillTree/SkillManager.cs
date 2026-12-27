@@ -4,12 +4,12 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 
+
 namespace SkillTree
 {
     public class SkillManager : MonoBehaviour
     {
         public static SkillManager Instance { get; private set; }
-        
         [Header("Dino Values)")] private float _dinoSpawnTime, _dinoValue, _dinoGoldenChance;
 
         [Header("Player Values")] [Header("Abilities")]
