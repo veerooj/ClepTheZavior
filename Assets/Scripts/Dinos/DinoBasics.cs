@@ -10,6 +10,7 @@ public class DinoBasics : MonoBehaviour
    [SerializeField]private float movingCooldownMin,movingCooldownMax,rotateCooldownMin,rotateCooldownMax,rotatingForce, movingForce;
    [SerializeField] public float value;
    [SerializeField] private Color localColor;
+   [SerializeField] private bool shouldAssemble = true;
    private Rarities _rarity;
    [HideInInspector]
    public bool launched;
@@ -23,8 +24,12 @@ public class DinoBasics : MonoBehaviour
    
    private void Start()
    {
-      DinoAssembler.Instance.Assemble (this, transform.GetChild(0), transform.GetChild(1));
-      transform.GetChild (0).GetComponent<MeshRenderer>().material.color += localColor;
+      if (shouldAssemble)
+      {
+         DinoAssembler.Instance.Assemble(this, transform.GetChild(0), transform.GetChild(1));
+         transform.GetChild(0).GetComponent<MeshRenderer>().material.color += localColor;
+      }
+
       coroutine=StartCoroutine(Moving());
    }
    private IEnumerator Moving()

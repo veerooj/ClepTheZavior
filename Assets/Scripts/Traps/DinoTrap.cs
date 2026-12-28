@@ -19,6 +19,7 @@ public class DinoTrap : MonoBehaviour
     [SerializeField] private Transform head;
     [SerializeField] private float stunTime = 2f;
     [SerializeField] private float moveSpeed = 10f;
+    [SerializeField] private LayerMask m_suckableLayer;
 
     private Collider headCollider;
     private Vector3 upReference;
@@ -92,12 +93,12 @@ public class DinoTrap : MonoBehaviour
     {
         if (state != State.Ready)
             return;
-
         DinoBasics dino = other.GetComponentInParent<DinoBasics>();
-
+        if (other.gameObject.layer != m_suckableLayer) return;
+        Debug.Log(1);
         if (dino == null)
             return;
-
+        Debug.Log("DinoTrap Enter");
         dinoTrapped = dino;
         originalParent = dino.transform.parent;
 

@@ -80,6 +80,8 @@ MonoBehaviour:
   movingForce: 3
   value: 10
   localColor: {r: 0, g: 0.28743207, b: 0.4037736, a: 0}
+  shouldAssemble: 1
+  launched: 0
 --- !u!54 &746735396174051115
 Rigidbody:
   m_ObjectHideFlags: 0

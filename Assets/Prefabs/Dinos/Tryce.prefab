@@ -772,6 +772,8 @@ MonoBehaviour:
   movingForce: 3
   value: 2
   localColor: {r: 0.3056603, g: 0.28168696, b: 0, a: 0}
+  shouldAssemble: 1
+  launched: 0
 --- !u!114 &266984606608052812
 MonoBehaviour:
   m_ObjectHideFlags: 0

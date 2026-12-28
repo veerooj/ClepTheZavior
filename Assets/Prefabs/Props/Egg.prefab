@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7455677661158024149}
   - component: {fileID: 5614502332509945506}
   - component: {fileID: 535448206834105725}
+  - component: {fileID: 719204842048790184}
   m_Layer: 0
   m_Name: Egg.010
   m_TagString: Untagged
@@ -114,7 +115,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
@@ -141,6 +142,22 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -2399620289949431976, guid: 8db6b6bdab0991b4dbb1f4337992c5e4, type: 3}
+--- !u!114 &719204842048790184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 538733959221113726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e443a14f120b0364ab488d9e11816f73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravityObject
+  rotate: 0
+  shouldrotate: 0
+  capacityCost: 1
+  timertoStand: 0
 --- !u!1 &1357527489400902840
 GameObject:
   m_ObjectHideFlags: 0
@@ -154,6 +171,7 @@ GameObject:
   - component: {fileID: 3003975223308267210}
   - component: {fileID: 1485075024129721393}
   - component: {fileID: 1515773944991861578}
+  - component: {fileID: 5622387465507698479}
   m_Layer: 0
   m_Name: Egg.006
   m_TagString: Untagged
@@ -255,7 +273,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
@@ -282,6 +300,22 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5553194456993694380, guid: 8db6b6bdab0991b4dbb1f4337992c5e4, type: 3}
+--- !u!114 &5622387465507698479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357527489400902840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e443a14f120b0364ab488d9e11816f73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravityObject
+  rotate: 0
+  shouldrotate: 0
+  capacityCost: 1
+  timertoStand: 0
 --- !u!1 &1405016248057294788
 GameObject:
   m_ObjectHideFlags: 0
@@ -295,6 +329,7 @@ GameObject:
   - component: {fileID: 8964304699451568585}
   - component: {fileID: 2789823277308630499}
   - component: {fileID: 1649150972421926846}
+  - component: {fileID: 6048125839644990001}
   m_Layer: 0
   m_Name: Egg.002
   m_TagString: Untagged
@@ -396,7 +431,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
@@ -423,6 +458,22 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4504786447913488915, guid: 8db6b6bdab0991b4dbb1f4337992c5e4, type: 3}
+--- !u!114 &6048125839644990001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1405016248057294788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e443a14f120b0364ab488d9e11816f73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravityObject
+  rotate: 0
+  shouldrotate: 0
+  capacityCost: 1
+  timertoStand: 0
 --- !u!1 &2833909294645898694
 GameObject:
   m_ObjectHideFlags: 0
@@ -436,6 +487,7 @@ GameObject:
   - component: {fileID: 870930737776131970}
   - component: {fileID: 5403265696226509540}
   - component: {fileID: 6872164685229412440}
+  - component: {fileID: 4890062871751639752}
   m_Layer: 0
   m_Name: Egg.012
   m_TagString: Untagged
@@ -537,7 +589,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
@@ -564,6 +616,22 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 5887078300810060796, guid: 8db6b6bdab0991b4dbb1f4337992c5e4, type: 3}
+--- !u!114 &4890062871751639752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2833909294645898694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e443a14f120b0364ab488d9e11816f73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravityObject
+  rotate: 0
+  shouldrotate: 0
+  capacityCost: 1
+  timertoStand: 0
 --- !u!1 &2867992109118147460
 GameObject:
   m_ObjectHideFlags: 0
@@ -651,7 +719,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5f69cd274bf8d44eb65e133e5af2874, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  dinoPrefab: []
+  dinoPrefab:
+  - {fileID: 7772383318581534590, guid: e9011436ebea7894d97f0261d59f462f, type: 3}
+  - {fileID: 6634753676826192713, guid: 8ca3ff30b9113e74aa93b7b4c9abe573, type: 3}
+  - {fileID: 2490208487319805963, guid: cc4698feb15c23f4392694c7377cd54f, type: 3}
+  - {fileID: 6544014336426785042, guid: ea771ea8d4224644a9d3bcfbca1c3402, type: 3}
+  dinoNumber: 10
 --- !u!64 &4525116980212942897
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -687,6 +760,7 @@ GameObject:
   - component: {fileID: 5383048867015443318}
   - component: {fileID: 8648769158621572363}
   - component: {fileID: 7696902547918297033}
+  - component: {fileID: 8502650298962624207}
   m_Layer: 0
   m_Name: Egg.001
   m_TagString: Untagged
@@ -788,7 +862,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
@@ -815,6 +889,22 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5519302136112152960, guid: 8db6b6bdab0991b4dbb1f4337992c5e4, type: 3}
+--- !u!114 &8502650298962624207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3312224493542878599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e443a14f120b0364ab488d9e11816f73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravityObject
+  rotate: 0
+  shouldrotate: 0
+  capacityCost: 1
+  timertoStand: 0
 --- !u!1 &3574290903361044237
 GameObject:
   m_ObjectHideFlags: 0
@@ -828,6 +918,7 @@ GameObject:
   - component: {fileID: 7262468259662087906}
   - component: {fileID: 7670999674570090743}
   - component: {fileID: 2109501623838942096}
+  - component: {fileID: 4192139945838931870}
   m_Layer: 0
   m_Name: Egg.014
   m_TagString: Untagged
@@ -929,7 +1020,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
@@ -956,6 +1047,22 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 8025830382055138626, guid: 8db6b6bdab0991b4dbb1f4337992c5e4, type: 3}
+--- !u!114 &4192139945838931870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3574290903361044237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e443a14f120b0364ab488d9e11816f73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravityObject
+  rotate: 0
+  shouldrotate: 0
+  capacityCost: 1
+  timertoStand: 0
 --- !u!1 &3799794603666788903
 GameObject:
   m_ObjectHideFlags: 0
@@ -969,6 +1076,7 @@ GameObject:
   - component: {fileID: 6600793706157893129}
   - component: {fileID: 7796449263258055166}
   - component: {fileID: 2529328784886816228}
+  - component: {fileID: 9119437076157957902}
   m_Layer: 0
   m_Name: Egg.009
   m_TagString: Untagged
@@ -1070,7 +1178,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
@@ -1097,6 +1205,22 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5641973158691443594, guid: 8db6b6bdab0991b4dbb1f4337992c5e4, type: 3}
+--- !u!114 &9119437076157957902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3799794603666788903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e443a14f120b0364ab488d9e11816f73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravityObject
+  rotate: 0
+  shouldrotate: 0
+  capacityCost: 1
+  timertoStand: 0
 --- !u!1 &4306852315541755112
 GameObject:
   m_ObjectHideFlags: 0
@@ -1110,6 +1234,7 @@ GameObject:
   - component: {fileID: 4331969533277782076}
   - component: {fileID: 5663032796710580576}
   - component: {fileID: 6519902002555008128}
+  - component: {fileID: 4681346000985571333}
   m_Layer: 0
   m_Name: Egg.011
   m_TagString: Untagged
@@ -1211,7 +1336,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
@@ -1238,6 +1363,22 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -3045363279650165638, guid: 8db6b6bdab0991b4dbb1f4337992c5e4, type: 3}
+--- !u!114 &4681346000985571333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4306852315541755112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e443a14f120b0364ab488d9e11816f73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravityObject
+  rotate: 0
+  shouldrotate: 0
+  capacityCost: 1
+  timertoStand: 0
 --- !u!1 &5421891488149362639
 GameObject:
   m_ObjectHideFlags: 0
@@ -1251,6 +1392,7 @@ GameObject:
   - component: {fileID: 8362998775482441091}
   - component: {fileID: 1770744840342062976}
   - component: {fileID: 7082089440718073693}
+  - component: {fileID: 7667194316270080099}
   m_Layer: 0
   m_Name: Egg.007
   m_TagString: Untagged
@@ -1352,7 +1494,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
@@ -1379,6 +1521,22 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -3890968681564768971, guid: 8db6b6bdab0991b4dbb1f4337992c5e4, type: 3}
+--- !u!114 &7667194316270080099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5421891488149362639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e443a14f120b0364ab488d9e11816f73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravityObject
+  rotate: 0
+  shouldrotate: 0
+  capacityCost: 1
+  timertoStand: 0
 --- !u!1 &6409408392954981027
 GameObject:
   m_ObjectHideFlags: 0
@@ -1392,6 +1550,7 @@ GameObject:
   - component: {fileID: 7133903022929019783}
   - component: {fileID: 8089724470524960479}
   - component: {fileID: 1311356616919232287}
+  - component: {fileID: 1544942160000289592}
   m_Layer: 0
   m_Name: Egg.004
   m_TagString: Untagged
@@ -1493,7 +1652,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
@@ -1520,6 +1679,22 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -8584069563114360684, guid: 8db6b6bdab0991b4dbb1f4337992c5e4, type: 3}
+--- !u!114 &1544942160000289592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6409408392954981027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e443a14f120b0364ab488d9e11816f73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravityObject
+  rotate: 0
+  shouldrotate: 0
+  capacityCost: 1
+  timertoStand: 0
 --- !u!1 &6759295105973017577
 GameObject:
   m_ObjectHideFlags: 0
@@ -1533,6 +1708,7 @@ GameObject:
   - component: {fileID: 2983462731853213249}
   - component: {fileID: 3056944124380875005}
   - component: {fileID: 403620328907742296}
+  - component: {fileID: 811241409866076742}
   m_Layer: 0
   m_Name: Egg.013
   m_TagString: Untagged
@@ -1634,7 +1810,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
@@ -1661,6 +1837,22 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -7998182836282177213, guid: 8db6b6bdab0991b4dbb1f4337992c5e4, type: 3}
+--- !u!114 &811241409866076742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6759295105973017577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e443a14f120b0364ab488d9e11816f73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravityObject
+  rotate: 0
+  shouldrotate: 0
+  capacityCost: 1
+  timertoStand: 0
 --- !u!1 &7678121090415181157
 GameObject:
   m_ObjectHideFlags: 0
@@ -1674,6 +1866,7 @@ GameObject:
   - component: {fileID: 6966318567578611797}
   - component: {fileID: 5200140892240614451}
   - component: {fileID: 1005950687951551137}
+  - component: {fileID: 6236786199596210544}
   m_Layer: 0
   m_Name: Egg.008
   m_TagString: Untagged
@@ -1775,7 +1968,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
@@ -1802,6 +1995,22 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -895024284286551782, guid: 8db6b6bdab0991b4dbb1f4337992c5e4, type: 3}
+--- !u!114 &6236786199596210544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7678121090415181157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e443a14f120b0364ab488d9e11816f73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravityObject
+  rotate: 0
+  shouldrotate: 0
+  capacityCost: 1
+  timertoStand: 0
 --- !u!1 &8760423612645909440
 GameObject:
   m_ObjectHideFlags: 0
@@ -1815,6 +2024,7 @@ GameObject:
   - component: {fileID: 6961718714060189658}
   - component: {fileID: 3713544331717963386}
   - component: {fileID: 8817811897157294173}
+  - component: {fileID: 3048067900761261403}
   m_Layer: 0
   m_Name: Egg.003
   m_TagString: Untagged
@@ -1916,7 +2126,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
@@ -1943,6 +2153,22 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -7798399221806768350, guid: 8db6b6bdab0991b4dbb1f4337992c5e4, type: 3}
+--- !u!114 &3048067900761261403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8760423612645909440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e443a14f120b0364ab488d9e11816f73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravityObject
+  rotate: 0
+  shouldrotate: 0
+  capacityCost: 1
+  timertoStand: 0
 --- !u!1 &9083623146565083175
 GameObject:
   m_ObjectHideFlags: 0
@@ -1956,6 +2182,7 @@ GameObject:
   - component: {fileID: 3153462582060607583}
   - component: {fileID: 177999584985360868}
   - component: {fileID: 4649527945887653591}
+  - component: {fileID: 5231681076224799213}
   m_Layer: 0
   m_Name: Egg.005
   m_TagString: Untagged
@@ -2057,7 +2284,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
@@ -2084,3 +2311,19 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1548603897239483695, guid: 8db6b6bdab0991b4dbb1f4337992c5e4, type: 3}
+--- !u!114 &5231681076224799213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9083623146565083175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e443a14f120b0364ab488d9e11816f73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravityObject
+  rotate: 0
+  shouldrotate: 0
+  capacityCost: 1
+  timertoStand: 0

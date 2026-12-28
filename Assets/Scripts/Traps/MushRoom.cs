@@ -13,8 +13,6 @@ public class MushRoom : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log(other.gameObject.name + "layer " + other.gameObject.layer);
-
         if (other.CompareTag("Player"))
         {
             int randRotation = Random.Range(0, 2) == 0
