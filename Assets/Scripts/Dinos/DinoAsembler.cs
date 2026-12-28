@@ -16,11 +16,13 @@ public enum Rarities
    Galactical,
 }
 
+
 public class DinoAssembler : MonoBehaviour
 {
    public static DinoAssembler Instance { get; private set; }
    [Header("Rarities")]
    [SerializeField] private List<Material> m_materials;
+   [SerializeField, Min(0)] private List<float> m_multipliers;
    [SerializeField, Range(0,100)] private int cameoChance;
    [Header("Refs")]
    private SkillManager _skillManager;
@@ -36,18 +38,17 @@ public class DinoAssembler : MonoBehaviour
       Instance = this;
 
       _skillManager = SkillManager.Instance;
-      _skillManager = SkillManager.Instance;
    }
 
-   public void Assemble(GameObject dino)
+   public void Assemble(DinoBasics  dinoBasics, Transform rarityTransform, Transform outfitTransform)
    {
-      RarityAssemble(dino);
-      OutfitAssemble(dino);
+      RarityAssemble(dinoBasics, rarityTransform); 
+      OutfitAssemble(outfitTransform);
    }
 
-   private void RarityAssemble(GameObject dino)
+   private void RarityAssemble(DinoBasics dinoBasics,Transform rarityTransform )
    {
-         int chance = Random.Range(0, 100);
+         int chance = Random.Range(0, 101);
          Rarities rarity;
          if (chance < 40)
             rarity = Rarities.Ordinary;
@@ -66,12 +67,13 @@ public class DinoAssembler : MonoBehaviour
          else
             rarity = Rarities.Galactical;
          int rarityIndex = (int)rarity;
-      dino.transform.GetChild(0).GetComponent<MeshRenderer>().material = m_materials[rarityIndex];
+      rarityTransform.GetComponent<MeshRenderer>().material = m_materials[rarityIndex];
+      dinoBasics.value *= m_multipliers[rarityIndex];
    }
 
-   private void OutfitAssemble(GameObject dino)
+   private void OutfitAssemble(Transform outfitTransform)
    {
       int chance = Random.Range(0, 100);
-      dino.transform.GetChild(1).gameObject.SetActive(chance <= cameoChance);
+      outfitTransform.gameObject.SetActive(chance <= cameoChance);
    }
 }

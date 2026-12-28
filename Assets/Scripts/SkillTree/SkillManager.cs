@@ -21,7 +21,7 @@ namespace SkillTree
 
         [Header("Dome Values")] private int _domeParts;
 
-        private int _dinoCoins;
+        private float _dinoCoins;
 
         public float dinoSpawnTime => _dinoSpawnTime;
         public float dinoValue  => _dinoValue;
@@ -34,7 +34,7 @@ namespace SkillTree
         public bool isDoubleJump => _playerDoubleJump > 0;
         public bool isJetpackCapacity => _playerJetpackCapacity > 0;
     
-        public int dinoCoins => _dinoCoins;
+        public float dinoCoins => _dinoCoins;
 
         public UnityAction OnDinoCoinsChanged;
         
@@ -52,7 +52,7 @@ namespace SkillTree
             DontDestroyOnLoad(gameObject);
         }
 
-        public void GainDinoCoin(int value) //this is placeholder until we get the dinos thingy 
+        public void GainDinoCoin(float value) //this is placeholder until we get the dinos thingy 
         {
             Debug.Log("Gaining dino coin" + value);
             _dinoCoins += value;

@@ -200,6 +200,8 @@ public class VacuumGun : MonoBehaviour
         rb.position = m_suctionPoint.position;
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
+        var basics = rb.gameObject.GetComponent<DinoBasics>();
+        if (basics != null) basics.launched = true;
         rb.AddForce(m_raycastSpot.forward * m_ejectForce, ForceMode.Impulse);
         m_currentCapacity -= m_storedObjects[index].GetComponent<GravityObject>().capacityCost;
         m_storedObjects.RemoveAt(index);

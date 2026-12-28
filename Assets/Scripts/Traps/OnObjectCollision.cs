@@ -9,7 +9,10 @@ public class OnObjectCollision : MonoBehaviour
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("Suckable"))
         {
-            onCollision?.Invoke();
+            var dino = other.gameObject.GetComponent<DinoBasics>();
+            if (dino == null|| dino.launched)
+                onCollision?.Invoke();
+           
         }
     }
 }
