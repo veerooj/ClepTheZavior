@@ -29,9 +29,7 @@ public class UIManager : MonoBehaviour
     private void Awake()
     {
         uiDocument = GetComponent<UIDocument>();
-        skillManager = SkillManager.Instance != null 
-            ? SkillManager.Instance 
-            : FindFirstObjectByType<SkillManager>();
+        skillManager = SkillManager.Instance;
     }
     
     private void OnEnable()
@@ -139,6 +137,9 @@ public class UIManager : MonoBehaviour
 
     public void RefreshAllButtons()
     {
+        if (skillManager == null)
+            skillManager = SkillManager.Instance;
+
         if (skillManager == null) return;
 
         foreach (UISkillButton btn in _skillButtons)

@@ -21,6 +21,8 @@ namespace SkillTree
 
         [Header("Dome Values")] private int _domeParts;
 
+        [Header("Economy")]
+        [SerializeField] private float startingDinoCoins = 50f;
         private float _dinoCoins;
 
         public float dinoSpawnTime => _dinoSpawnTime;
@@ -50,6 +52,8 @@ namespace SkillTree
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            
+            _dinoCoins = startingDinoCoins;
         }
 
         public void GainDinoCoin(float value) //this is placeholder until we get the dinos thingy 
