@@ -55,11 +55,11 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Blend: 100000000
+    - _Blend: 1.36
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Tile: 40
+    - _Tile: 21
     m_Colors:
-    - _ZoneColor: {r: 1, g: 0.9555638, b: 0.25471687, a: 1}
+    - _ZoneColor: {r: 0.939919, g: 1, b: 0.2358489, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

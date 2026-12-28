@@ -58,7 +58,7 @@ Material:
     - _Blend: 100000000
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Tile: 40
+    - _Tile: 21.2
     m_Colors:
     - _ZoneColor: {r: 0.92602885, g: 0.27735847, b: 1, a: 1}
   m_BuildTextureStacks: []
