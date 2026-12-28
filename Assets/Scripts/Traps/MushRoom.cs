@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class MushRoom : MonoBehaviour
 {
@@ -16,7 +17,10 @@ public class MushRoom : MonoBehaviour
 
         if (other.CompareTag("Player"))
         {
-            Debug.Log(other.gameObject.name);
+            int randRotation = Random.Range(0, 2) == 0
+                ? Random.Range(-90, -45)
+                : Random.Range(45, 91);
+            other.gameObject.transform.Rotate(new Vector3(transform.rotation.x, transform.rotation.y + randRotation, transform.rotation.z));
             particle.Play();
         }
     }

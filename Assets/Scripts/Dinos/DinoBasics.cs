@@ -8,9 +8,11 @@ public class DinoBasics : MonoBehaviour
    private SkillManager _skillManager;
    private Rigidbody _rigidbody;
    [SerializeField]private float movingCooldownMin,movingCooldownMax,rotateCooldownMin,rotateCooldownMax,rotatingForce, movingForce;
-   [SerializeField] public int value;
+   [SerializeField] public float value;
    [SerializeField] private Color localColor;
    private Rarities _rarity;
+   [HideInInspector]
+   public bool launched;
    
    private Coroutine coroutine;
    
@@ -21,7 +23,7 @@ public class DinoBasics : MonoBehaviour
    
    private void Start()
    {
-      DinoAssembler.Instance.Assemble (gameObject);
+      DinoAssembler.Instance.Assemble (this, transform.GetChild(0), transform.GetChild(1));
       transform.GetChild (0).GetComponent<MeshRenderer>().material.color += localColor;
       coroutine=StartCoroutine(Moving());
    }
@@ -44,6 +46,7 @@ public class DinoBasics : MonoBehaviour
 
    public void OnStanding()
    {
+      launched = false;
       coroutine= StartCoroutine(Moving());
    }
 
@@ -57,9 +60,9 @@ public class DinoBasics : MonoBehaviour
 
    public void DinoWake()
    {
+      if (coroutine != null) StopCoroutine(coroutine);
       _rigidbody.isKinematic = false;
       gameObject.layer = 7;
-      StartCoroutine(Moving());
-
+      coroutine = StartCoroutine(Moving());
    }
 }
