@@ -1,40 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &743591720134462476
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 149868728752169872}
-  m_Layer: 0
-  m_Name: DinoVero2.fbx_Anky
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &149868728752169872
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 743591720134462476}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.425, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 3136376666701130229}
-  - {fileID: 5567928390603460891}
-  - {fileID: 5580831322896208808}
-  - {fileID: 4398569277301456955}
-  m_Father: {fileID: 5499123275624196840}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1172644235119543952
 GameObject:
   m_ObjectHideFlags: 0
@@ -47,7 +12,7 @@ GameObject:
   - component: {fileID: 3233709932750905415}
   - component: {fileID: 1653557376355244614}
   m_Layer: 0
-  m_Name: Cube.020
+  m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -61,12 +26,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1172644235119543952}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: -0.0012554169, y: 0.46380818, z: -0.10994196}
+  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
+  m_LocalPosition: {x: -0.0012555122, y: 0.038808107, z: -0.10994196}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 149868728752169872}
+  m_Children:
+  - {fileID: 5567928390603460891}
+  - {fileID: 5580831322896208808}
+  - {fileID: 4398569277301456955}
+  m_Father: {fileID: 5499123275624196840}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3233709932750905415
 MeshFilter:
@@ -407,7 +375,7 @@ GameObject:
   - component: {fileID: 876933540388845325}
   - component: {fileID: 8350276691066453743}
   m_Layer: 0
-  m_Name: Sphere.008
+  m_Name: Eye-R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -421,12 +389,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5510446108684095929}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: 0.17597437, y: 0.4990102, z: 0.43653187}
-  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.0017722988, y: -0.005464739, z: 0.00035201965}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 149868728752169872}
+  m_Father: {fileID: 3136376666701130229}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &876933540388845325
 MeshFilter:
@@ -737,7 +705,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 149868728752169872}
+  - {fileID: 3136376666701130229}
   - {fileID: 7956725270492541593}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -808,6 +776,7 @@ MonoBehaviour:
   rotatingForce: 0.2
   movingForce: 3
   value: 4
+  localColor: {r: 0.1906729, g: 0, b: 0.3886792, a: 0}
 --- !u!114 &7727414908029804882
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -926,7 +895,7 @@ GameObject:
   - component: {fileID: 1864275158397231805}
   - component: {fileID: 8427033288611947052}
   m_Layer: 0
-  m_Name: Cube.021
+  m_Name: Tongue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -940,12 +909,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7980088808988785397}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: -0.08902273, y: 0.3003212, z: 0.41314116}
-  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.00087767123, y: -0.0052308314, z: -0.0016348702}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 149868728752169872}
+  m_Father: {fileID: 3136376666701130229}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1864275158397231805
 MeshFilter:
@@ -1106,7 +1075,7 @@ GameObject:
   - component: {fileID: 1527914517271776305}
   - component: {fileID: 7646846246914841221}
   m_Layer: 0
-  m_Name: Sphere.009
+  m_Name: Eye-L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1120,12 +1089,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8949371397913273738}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: -0.18026733, y: 0.4990102, z: 0.43653187}
-  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.0017901182, y: -0.005464739, z: 0.00035201965}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 149868728752169872}
+  m_Father: {fileID: 3136376666701130229}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1527914517271776305
 MeshFilter:

@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8235586424041872823
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5804059859870349454}
+  - component: {fileID: 6715090223718466254}
+  m_Layer: 0
+  m_Name: DinoAssembler
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5804059859870349454
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8235586424041872823}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.20403, y: -1.91376, z: 8.36403}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6715090223718466254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8235586424041872823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bca5c8e1cf20f147986480bb8fd4ef7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DinoAssembler
+  m_materials:
+  - {fileID: 2100000, guid: 62aaa4f6382fa44448888bba2d5af09f, type: 2}
+  - {fileID: 2100000, guid: 43e5a918e31357048abc658fd5b5d7ac, type: 2}
+  - {fileID: 2100000, guid: 90c09ddfc6c866046b3d1b1a9ad04d06, type: 2}
+  - {fileID: 2100000, guid: 8238e7b435ba7664a815487442c21635, type: 2}
+  - {fileID: 2100000, guid: a5968ddc426435f44be11214385a2864, type: 2}
+  - {fileID: 2100000, guid: 77ec7383a50ac9c40ad5ebcf588d35b3, type: 2}
+  - {fileID: 2100000, guid: ed31f1eab69f44448b9a2d4c5b33135e, type: 2}
+  - {fileID: 2100000, guid: 3b5b7afc81bd73b439814eb0823bbbeb, type: 2}
+  cameoChance: 1

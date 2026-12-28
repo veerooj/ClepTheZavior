@@ -18,6 +18,8 @@ public class Spawner : MonoBehaviour
     [SerializeField] private int num;
     [Header("Volcano")]
     [SerializeField] private Transform referencePosition;
+
+    [SerializeField, Range(0,5)] private float spawnAngle;
     [Header("Tree")]
     [SerializeField] private Transform[] treeSprouts;
     [SerializeField] private float delayTree;
@@ -149,7 +151,7 @@ public class Spawner : MonoBehaviour
                     int rand = Random.Range(0, prefab.Length);
 
                     dino = Instantiate(prefab[rand], referencePosition.position, Quaternion.identity);
-                    dino.GetComponent<DinoBasics>().enabled=false;
+                    //dino.GetComponent<DinoBasics>().enabled=false;
                     activeDinos.Add(dino);
                 }
 
@@ -158,8 +160,8 @@ public class Spawner : MonoBehaviour
                 dino.SetActive(true);
 
                 int rand2 = Random.Range(2, 7);
-                int randAngle = Random.Range(-5, 5);
-                int randAngle2 = Random.Range(-5, 5);
+                float randAngle = Random.Range(-spawnAngle, spawnAngle);
+                float randAngle2 = Random.Range(-spawnAngle, spawnAngle);
 
                 Rigidbody rb = dino.GetComponent<Rigidbody>();
 

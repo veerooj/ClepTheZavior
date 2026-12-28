@@ -60,6 +60,6 @@ Material:
     - _QueueOffset: 0
     - _Tile: 40
     m_Colors:
-    - _ZoneColor: {r: 0.93053335, g: 0.3050313, b: 1, a: 1}
+    - _ZoneColor: {r: 0.92602885, g: 0.27735847, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
