@@ -7,6 +7,10 @@ using UnityEngine.UIElements;
 
 public class UIStatPanel : MonoBehaviour
 {
+    [Header("Scene Navigation")]
+    [SerializeField] private string nextRoundSceneName = "GameScene";
+    private Button nextRoundButton;
+    
     private UIManager uIManager;
     private ScriptableSkill skill;
     
@@ -59,6 +63,7 @@ public class UIStatPanel : MonoBehaviour
         dinoCoinsLabel = root.Q<Label>("DinoCoins");
         notEnoughTextLabel = root.Q<Label>("NotEnoughText");
         buyButton = root.Q<Button>("BuyButton");
+        nextRoundButton = root.Q<Button>("NextRoundButton");
         
         if (buyButton != null)
         {
@@ -72,6 +77,11 @@ public class UIStatPanel : MonoBehaviour
         if (buyButton != null)
         {
             buyButton.clicked += OnBuyButtonClicked;
+        }
+
+        if (nextRoundButton != null)
+        {
+            nextRoundButton.clicked += () => UnityEngine.SceneManagement.SceneManager.LoadScene(nextRoundSceneName);
         }
     }
     
