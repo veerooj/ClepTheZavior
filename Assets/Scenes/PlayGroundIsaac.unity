@@ -3605,6 +3605,7 @@ MonoBehaviour:
   delay: 0.12
   num: 42
   referencePosition: {fileID: 0}
+  spawnAngle: 0
   treeSprouts:
   - {fileID: 5409851893684816059}
   - {fileID: 7165432894640628763}
@@ -27336,16 +27337,17 @@ MonoBehaviour:
   prefab:
   - {fileID: 2490208487319805963, guid: cc4698feb15c23f4392694c7377cd54f, type: 3}
   delay: 0
-  num: 0
+  num: 10
   referencePosition: {fileID: 0}
+  spawnAngle: 0
   treeSprouts:
   - {fileID: 724731180}
   - {fileID: 909281239}
   - {fileID: 1417932892}
   - {fileID: 1014911629}
-  delayTree: 0
-  growDuration: 0
-  growDelay: 0
+  delayTree: 1
+  growDuration: 3
+  growDelay: 2
   activeDinos: []
 --- !u!1001 &1206691105
 PrefabInstance:
@@ -46382,6 +46384,7 @@ MonoBehaviour:
   delay: 0.12
   num: 42
   referencePosition: {fileID: 0}
+  spawnAngle: 0
   treeSprouts:
   - {fileID: 1879376173}
   - {fileID: 991755825}
