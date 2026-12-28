@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0150d7ad275427489276cb27048099d, type: 3}
+  m_Name: ZaveThem! 05
+  m_EditorClassIdentifier: Assembly-CSharp::SkillTree.ScriptableSkill
+  sector: 3
+  branch: 9
+  UpgradeData:
+  - StatType: 10
+    skillIncreaseAmount: 5
+    isMultiplier: 0
+  IsAbility: 0
+  skillName: ZaveThem! V
+  overwriteDescription: 0
+  skillDescription: ZaveThem! V increases domeParts by 5.
+  skillIcon: {fileID: 0}
+  SkillPrerequisites:
+  - {fileID: 11400000, guid: 042acbd32d87ff848be1bd51b982d632, type: 2}
+  - {fileID: 11400000, guid: 3154fa4f4485d3042b3ce18ee53979ea, type: 2}
+  - {fileID: 11400000, guid: 69d3a1dff80d07845a8e1037f20ed2f6, type: 2}
+  - {fileID: 11400000, guid: 5b936cffe96b08541a892dc11b80f144, type: 2}
+  skillTier: 5
+  cost: 50000

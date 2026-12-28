@@ -43,19 +43,22 @@ namespace SkillTree
             {
                 case SkillBranch.DinoParty:
                 case SkillBranch.DinCoin:
-                case SkillBranch.Dino24k:
+                case SkillBranch.Shinysaur:
                     return SkillSector.Dinos;
 
                 case SkillBranch.ZoubleJump:
-                case SkillBranch.ZetPack:
-                case SkillBranch.ClepRescue:
-                    return SkillSector.Player;
+                case SkillBranch.Zrun:
+                case SkillBranch.ClepRezcue:
+                    return SkillSector.Clep;
 
                 case SkillBranch.Capazity:
+                case SkillBranch.GunLazer:
+                case SkillBranch.GunView:
                     return SkillSector.Gun;
 
                 case SkillBranch.ZaveThem:
-                    return SkillSector.Dome;
+                case SkillBranch.Time:
+                    return SkillSector.Run;
 
                 default:
                     return SkillSector.Dinos;
@@ -71,9 +74,6 @@ namespace SkillTree
                     case StateTypes.playerDoubleJump:
                         skillDescription = $"{skillName} grants Clep the ability to jump 2 times on the air";
                         break;
-                    case StateTypes.playerJetpack:
-                        skillDescription = $"{skillName} grants Clep a Jetpack which will make them float in the air";
-                        break;
                    
                 }
             }
@@ -87,7 +87,6 @@ namespace SkillTree
                     sb.Append(UpgradeData[i].StatType.ToString());
                     sb.Append(" by ");
                     sb.Append(UpgradeData[i].skillIncreaseAmount.ToString());
-                    sb.Append(UpgradeData[i].isPercentage ? "%" : "point(s)");
                     if (i == UpgradeData.Count - 2) sb.Append(" and ");
                     sb.Append(i  < UpgradeData.Count - 1 ? ", " : ".");
                 }
@@ -101,9 +100,9 @@ namespace SkillTree
     public enum SkillSector
     {
         Dinos,
-        Player,
+        Clep,
         Gun,
-        Dome
+        Run
     }
     
     public enum SkillBranch
@@ -111,35 +110,42 @@ namespace SkillTree
         // Dinos
         DinoParty,
         DinCoin,
-        Dino24k,
-        // Player
+        Shinysaur,
+        // Clep
         ZoubleJump,
-        ZetPack,
-        ClepRescue,
+        Zrun,
+        ClepRezcue,
         // Gun
         Capazity,
-        // Dome
-        ZaveThem
+        GunLazer,
+        GunView,
+        // Run
+        ZaveThem,
+        Time
     }
     
     [System.Serializable]
     public class UpgradeData
     {
         public StateTypes StatType;
-        public int skillIncreaseAmount;
-        public bool isPercentage;
+        public float skillIncreaseAmount; // <-- CAMBIADO DE int A float para aceptar 1.2, 1.5, 0.2...
+        public bool isMultiplier;// <-- true si multiplica (ej. 1.5x), false si es valor plano/booleano (ej. 1)
+    }
     }
 
     public enum StateTypes
     {
-        dinoSpawnTime,
+        dinosPerNest,
         dinoValue,
-        dinoGoldenChance,
+        dinoShinyChance,
         playerDoubleJump,
-        playerJetpack,
+        playerCanRun,
+        playerStaminaMultiplier,
         playerDeathLoot,
-        playerJetpackCapacity,
         gunCapacity,
-        domeParts
+        gunLazerLength,
+        gunViewWidth,
+        domeParts,
+        roundTimeMultiplier
     }
-}
+

@@ -55,11 +55,12 @@ public class RoundTimer : MonoBehaviour
             }
             else
             {
-                float keepPercent = Mathf.Clamp01(SkillManager.Instance.playerDeathLoot / 100f);
+                /*float keepPercent = Mathf.Clamp01(SkillManager.Instance.playerDeathLoot / 100f);
                 int rescuedCoins = Mathf.RoundToInt(_unbankedRoundCoins * keepPercent);
 
                 if (rescuedCoins > 0)
                     SkillManager.Instance.GainDinoCoin(rescuedCoins);
+                    */
             }
         }
         

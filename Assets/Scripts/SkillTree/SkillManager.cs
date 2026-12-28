@@ -10,34 +10,47 @@ namespace SkillTree
     public class SkillManager : MonoBehaviour
     {
         public static SkillManager Instance { get; private set; }
-        [Header("Dino Values)")] private float _dinoSpawnTime, _dinoValue, _dinoGoldenChance;
-
-        [Header("Player Values")] [Header("Abilities")]
-        private int _playerDoubleJump, _playerJetpack;
-
-        private float _playerDeathLoot, _playerJetpackCapacity;
-
-        [Header("Gun Values")] private float _gunCapacity;
-
-        [Header("Dome Values")] private int _domeParts;
-
-        [Header("Economy")]
+   
         [SerializeField] private float startingDinoCoins = 50f;
         private float _dinoCoins;
+        
+        // DINOS (multiplicadores empiezan en 1f)
+        private float _dinosPerNestMultiplier = 1f;
+        private float _dinoValueMultiplier = 1f;
+        private float _dinoShinyMultiplier = 1f;
 
-        public float dinoSpawnTime => _dinoSpawnTime;
-        public float dinoValue  => _dinoValue;
-        public float dinoGoldenChance  => _dinoGoldenChance;
-        public float playerDeathLoot  => _playerDeathLoot;
-        public float playerJetpackCapacity  => _playerJetpackCapacity;
-        public float gunCapacity => _gunCapacity;
-        public int domeParts => _domeParts;
-    
+        // CLEP
+        private int _playerDoubleJump = 0;
+        private int _playerCanRun = 0;
+        private float _playerStaminaMultiplier = 1f;
+        private float _playerDeathLootRatio = 0f; // 0.2, 0.4, 0.6
+
+        // GUN (multiplicadores empiezan en 1f)
+        private float _gunCapacityMultiplier = 1f;
+        private float _gunLazerMultiplier = 1f;
+        private float _gunViewMultiplier = 1f;
+
+        // RUN
+        private int _domeParts = 0; // 1, 2, 3, 4, 5
+        private float _roundTimeMultiplier = 1f; // 1.5, 1.75, 2.0, 2.5
+
+        public float dinosPerNestMultiplier => _dinosPerNestMultiplier;
+        public float dinoValueMultiplier => _dinoValueMultiplier;
+        public float dinoShinyMultiplier => _dinoShinyMultiplier;
+
         public bool isDoubleJump => _playerDoubleJump > 0;
-        public bool isJetpackCapacity => _playerJetpackCapacity > 0;
-    
-        public float dinoCoins => _dinoCoins;
+        public bool canRun => _playerCanRun > 0;
+        public float playerStaminaMultiplier => _playerStaminaMultiplier;
+        public float playerDeathLootRatio => _playerDeathLootRatio;
 
+        public float gunCapacityMultiplier => _gunCapacityMultiplier;
+        public float gunLazerMultiplier => _gunLazerMultiplier;
+        public float gunViewMultiplier => _gunViewMultiplier;
+
+        public int domeParts => _domeParts;
+        public float roundTimeMultiplier => _roundTimeMultiplier;
+
+        public float dinoCoins => _dinoCoins;
         public UnityAction OnDinoCoinsChanged;
         
         private List<ScriptableSkill> _unlockedSkills = new List<ScriptableSkill>();
@@ -49,28 +62,35 @@ namespace SkillTree
                 Destroy(gameObject);
                 return;
             }
-
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            
             _dinoCoins = startingDinoCoins;
         }
 
         public void GainDinoCoin(float value) //this is placeholder until we get the dinos thingy 
         {
-            Debug.Log("Gaining dino coin" + value);
             _dinoCoins += value;
             OnDinoCoinsChanged?.Invoke();
         }
 
-        public bool canAffordSkill(ScriptableSkill skill)
+        public bool canAffordSkill(ScriptableSkill skill) => _dinoCoins >= skill.cost;
+        public bool IsSkillUnlocked(ScriptableSkill skill) => _unlockedSkills.Contains(skill);
+        
+        public bool PreReqsMet(ScriptableSkill skill)
         {
-            return _dinoCoins >= skill.cost;
+            if (skill == null) return false;
+            if (skill.SkillPrerequisites == null || skill.SkillPrerequisites.Count == 0) return true;
+            foreach (ScriptableSkill prereq in skill.SkillPrerequisites)
+            {
+                if (prereq != null && !_unlockedSkills.Contains(prereq)) return false;
+            }
+            return true;
         }
 
         public void UnlockSkill(ScriptableSkill skill)
         {
-            if (!canAffordSkill(skill)) return;
+            if (skill == null || IsSkillUnlocked(skill) || !canAffordSkill(skill) || !PreReqsMet(skill)) return;
+
             ModifyStats(skill);
             _unlockedSkills.Add(skill);
             _dinoCoins -= skill.cost;
@@ -84,71 +104,46 @@ namespace SkillTree
             {
                 switch (data.StatType)
                 {
-                    case StateTypes.dinoGoldenChance:
-                        ModifyStat(ref _dinoGoldenChance, data);
-                        break;
-                    case StateTypes.dinoSpawnTime:
-                        ModifyStat(ref _dinoSpawnTime, data);
+                    case StateTypes.dinosPerNest:
+                        _dinosPerNestMultiplier = data.skillIncreaseAmount;
                         break;
                     case StateTypes.dinoValue:
-                        ModifyStat(ref _dinoValue, data);
+                        _dinoValueMultiplier = data.skillIncreaseAmount;
                         break;
-                    case StateTypes.playerDeathLoot:
-                        ModifyStat(ref _playerDeathLoot, data);
-                        break;
-                    case StateTypes.playerJetpackCapacity:
-                        ModifyStat(ref _playerJetpackCapacity, data);
-                        break;
-                    case StateTypes.playerJetpack:
-                        ModifySkill(ref _playerJetpack, data);
-                        break;
-                    case StateTypes.gunCapacity:
-                        ModifyStat(ref _gunCapacity, data);
-                        break;
-                    case StateTypes.domeParts:
-                        ModifySkill(ref _domeParts, data);
+                    case StateTypes.dinoShinyChance:
+                        _dinoShinyMultiplier = data.skillIncreaseAmount;
                         break;
                     case StateTypes.playerDoubleJump:
-                        ModifySkill(ref _playerDoubleJump, data);
+                        _playerDoubleJump = Mathf.RoundToInt(data.skillIncreaseAmount);
                         break;
-                    default:
+                    case StateTypes.playerCanRun:
+                        _playerCanRun = Mathf.RoundToInt(data.skillIncreaseAmount);
+                        break;
+                    case StateTypes.playerStaminaMultiplier:
+                        _playerStaminaMultiplier = data.skillIncreaseAmount;
+                        break;
+                    case StateTypes.playerDeathLoot:
+                        _playerDeathLootRatio = data.skillIncreaseAmount;
+                        break;
+                    case StateTypes.gunCapacity:
+                        _gunCapacityMultiplier = data.skillIncreaseAmount;
+                        break;
+                    case StateTypes.gunLazerLength:
+                        _gunLazerMultiplier = data.skillIncreaseAmount;
+                        break;
+                    case StateTypes.gunViewWidth:
+                        _gunViewMultiplier = data.skillIncreaseAmount;
+                        break;
+                    case StateTypes.domeParts:
+                        _domeParts = Mathf.RoundToInt(data.skillIncreaseAmount);
+                        break;
+                    case StateTypes.roundTimeMultiplier:
+                        _roundTimeMultiplier = data.skillIncreaseAmount;
                         break;
                 }
             }
         }
-
-        public bool IsSkillUnlocked(ScriptableSkill skill)
-        {
-            return _unlockedSkills.Contains(skill);
-        }
-
-        public bool PreReqsMet(ScriptableSkill skill)
-        {
-            if (skill == null) return false;
-            
-            if (skill.SkillPrerequisites == null || skill.SkillPrerequisites.Count == 0)
-                return true;
-            
-            foreach (ScriptableSkill prereq in skill.SkillPrerequisites)
-            {
-                if (prereq == null) continue;
-
-                if (!_unlockedSkills.Contains(prereq))
-                    return false;
-            }
-
-            return true;
-        }
-
-        private void ModifyStat(ref float stat, UpgradeData data)
-        {
-            if (data.isPercentage) stat += (int)(stat * (data.skillIncreaseAmount / 100f));
-            else stat += data.skillIncreaseAmount;
-        }
-        private void ModifySkill(ref int stat, UpgradeData data)
-        {
-                stat += data.skillIncreaseAmount;
-        }
+        
         
     
     }
