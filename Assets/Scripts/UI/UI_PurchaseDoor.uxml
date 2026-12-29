@@ -1,0 +1,18 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="Overlay" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0.55); justify-content: center; align-items: center;">
+        <ui:VisualElement name="Window" style="width: 380px; padding: 24px; background-color: rgb(35, 39, 46); border-radius: 12px; border-width: 2px; border-color: rgb(255, 255, 255); align-items: center;">
+            
+            <ui:Label text="UNLOCK DOOR" name="TitleLabel" style="font-size: 24px; -unity-font-style: bold; color: rgb(255, 255, 255); margin-bottom: 12px;"/>
+            
+            <ui:Label text="Pay 100 Dino Coins to unlock this door?" name="MessageLabel" style="font-size: 16px; color: rgb(220, 220, 220); white-space: normal; -unity-text-align: middle-center; margin-bottom: 10px;"/>
+            
+            <ui:Label text="Not enough coins!" name="ErrorLabel" style="font-size: 14px; color: rgb(255, 90, 90); -unity-font-style: bold; margin-bottom: 14px; display: none;"/>
+            
+            <ui:VisualElement style="flex-direction: row; width: 100%; justify-content: space-around;">
+                <ui:Button text="BUY" name="BuyButton" style="width: 42%; height: 42px; font-size: 16px; -unity-font-style: bold; background-color: rgb(65, 175, 80); color: rgb(255, 255, 255); border-radius: 6px;"/>
+                <ui:Button text="CANCEL" name="CancelButton" style="width: 42%; height: 42px; font-size: 16px; -unity-font-style: bold; background-color: rgb(180, 65, 65); color: rgb(255, 255, 255); border-radius: 6px;"/>
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
