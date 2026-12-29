@@ -29,9 +29,7 @@ public class UIManager : MonoBehaviour
     private void Awake()
     {
         uiDocument = GetComponent<UIDocument>();
-        skillManager = SkillManager.Instance != null 
-            ? SkillManager.Instance 
-            : FindFirstObjectByType<SkillManager>();
+        skillManager = SkillManager.Instance;
     }
     
     private void OnEnable()
@@ -63,33 +61,29 @@ public class UIManager : MonoBehaviour
 
     private void BuildSkillTreeUI()
     {
-        if (skillLibrary == null || uiDocument == null)
-        {
-            Debug.LogError("UIManager: Falta asignar SkillLibrary o UIDocument.");
-            return;
-        }
-        
-        
+        if (skillLibrary == null || uiDocument == null) return;
+
         VisualElement root = uiDocument.rootVisualElement;
         _skillButtons.Clear();
-        
-        //DINO BRANCH
+
+        // 1. DINOS
         PopulateBranch(root, "DinoParty", skillLibrary.GetSkillsByBranch(SkillBranch.DinoParty));
         PopulateBranch(root, "DinCoin", skillLibrary.GetSkillsByBranch(SkillBranch.DinCoin));
-        PopulateBranch(root, "24kDino", skillLibrary.GetSkillsByBranch(SkillBranch.Dino24k));
-        
-        //PLAYER BRANCH
+        PopulateBranch(root, "Shinysaur", skillLibrary.GetSkillsByBranch(SkillBranch.Shinysaur));
+
+        // 2. CLEP
         PopulateBranch(root, "ZoubleJump", skillLibrary.GetSkillsByBranch(SkillBranch.ZoubleJump));
-        PopulateBranch(root, "ZetPack", skillLibrary.GetSkillsByBranch(SkillBranch.ZetPack));
-        PopulateBranch(root, "ClepRescue", skillLibrary.GetSkillsByBranch(SkillBranch.ClepRescue));
-        
-        //GUN BRANCH
-        List<ScriptableSkill> gunSkills = skillLibrary.GetSkillsByBranch(SkillBranch.Capazity);
-        PopulateBranch(root, "Capazity_1_4", gunSkills.FindAll(s => s.skillTier >= 1 && s.skillTier <= 4));
-        PopulateBranch(root, "Capazity_5_8", gunSkills.FindAll(s => s.skillTier >= 5 && s.skillTier <= 8));
-        
-        //STRUCTURE BRANCH
+        PopulateBranch(root, "Zrun", skillLibrary.GetSkillsByBranch(SkillBranch.Zrun));
+        PopulateBranch(root, "ClepRezcue", skillLibrary.GetSkillsByBranch(SkillBranch.ClepRezcue));
+
+        // 3. GUN
+        PopulateBranch(root, "Capazity", skillLibrary.GetSkillsByBranch(SkillBranch.Capazity));
+        PopulateBranch(root, "GunLazer", skillLibrary.GetSkillsByBranch(SkillBranch.GunLazer));
+        PopulateBranch(root, "GunView", skillLibrary.GetSkillsByBranch(SkillBranch.GunView));
+
+        // 4. RUN
         PopulateBranch(root, "ZaveThem", skillLibrary.GetSkillsByBranch(SkillBranch.ZaveThem));
+        PopulateBranch(root, "Time", skillLibrary.GetSkillsByBranch(SkillBranch.Time));
     }
 
     private void PopulateBranch(VisualElement root, string containerName, List<ScriptableSkill> skills)
@@ -139,6 +133,9 @@ public class UIManager : MonoBehaviour
 
     public void RefreshAllButtons()
     {
+        if (skillManager == null)
+            skillManager = SkillManager.Instance;
+
         if (skillManager == null) return;
 
         foreach (UISkillButton btn in _skillButtons)

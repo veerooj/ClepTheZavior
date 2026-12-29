@@ -1,14 +1,18 @@
-using System;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class OnObjectCollision : MonoBehaviour
 {
-    [SerializeField] private DinoTrap coScript;
+    [SerializeField] private UnityEvent onCollision;
+
     private void OnCollisionEnter(Collision other)
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("Suckable"))
         {
-            coScript.Release();
+            var dino = other.gameObject.GetComponent<DinoBasics>();
+            if (dino == null|| dino.launched)
+                onCollision?.Invoke();
+           
         }
     }
 }

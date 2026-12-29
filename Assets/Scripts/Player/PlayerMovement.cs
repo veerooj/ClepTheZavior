@@ -219,4 +219,12 @@ public class PlayerMovement : MonoBehaviour
         _jumpRequested = true;
         _jumpBufferFrameCount = 0;
     }
+
+    private void OnCollisionEnter(Collision other)
+    {
+        if (other.gameObject.layer == LayerMask.NameToLayer("Spore"))
+        {
+            Debug.Log("Spora!");
+        }
+    }
 }

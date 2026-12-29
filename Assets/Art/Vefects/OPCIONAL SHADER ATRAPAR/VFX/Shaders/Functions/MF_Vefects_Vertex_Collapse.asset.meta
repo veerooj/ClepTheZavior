@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4a4deda33a97612f2199fea77809aaae
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 445522
+  packageName: Vertex Collapse - HDRP
+  packageVersion: 1.0.0
+  assetPath: Assets/Vefects/Vertex Collapse VFX HDRP/VFX/Shaders/Functions/MF_Vefects_Vertex_Collapse.asset
+  uploadId: 1087560
