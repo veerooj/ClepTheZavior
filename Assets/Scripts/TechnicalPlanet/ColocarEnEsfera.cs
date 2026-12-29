@@ -15,8 +15,8 @@ public class ColocarEnEsfera
     {
         Event e = Event.current;
 
-        // Mantén pulsada la tecla A ("a" de hacer cosas muy chulas con un script) y mueve el ratón sobre la esfera
-        if (e.type == EventType.KeyDown && e.keyCode == KeyCode.A && Selection.activeTransform != null)
+        // Mantén pulsada la tecla B ("b" de hacer cosas muy chulas con un script) y mueve el ratón sobre la esfera
+        if (e.type == EventType.KeyDown && e.keyCode == KeyCode.B && Selection.activeTransform != null)
         {
             Transform seleccionado = Selection.activeTransform;
             Ray rayo = HandleUtility.GUIPointToWorldRay(e.mousePosition);
