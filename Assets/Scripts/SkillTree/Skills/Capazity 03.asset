@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0150d7ad275427489276cb27048099d, type: 3}
+  m_Name: Capazity 03
+  m_EditorClassIdentifier: Assembly-CSharp::SkillTree.ScriptableSkill
+  sector: 2
+  branch: 6
+  UpgradeData:
+  - StatType: 7
+    skillIncreaseAmount: 2.5
+    isMultiplier: 1
+  IsAbility: 0
+  skillName: Capazity III
+  overwriteDescription: 0
+  skillDescription: Capazity III increases gunCapacity by 2,5.
+  skillIcon: {fileID: 0}
+  SkillPrerequisites:
+  - {fileID: 11400000, guid: 1257a5172a0fc1348bae966bfc6a1086, type: 2}
+  - {fileID: 11400000, guid: 90ac52cc5a8ea20489ecca0dc3f61792, type: 2}
+  skillTier: 3
+  cost: 600

@@ -15,15 +15,14 @@ MonoBehaviour:
   sector: 1
   branch: 3
   UpgradeData:
-  - StatType: 4
+  - StatType: 3
     skillIncreaseAmount: 0
-    isPercentage: 0
+    isMultiplier: 0
   IsAbility: 1
   skillName: ZoubleJump
   overwriteDescription: 0
-  skillDescription: ZoubleJump grants Clep a Jetpack which will make them float in
-    the air
+  skillDescription: ZoubleJump grants Clep the ability to jump 2 times on the air
   skillIcon: {fileID: 0}
   SkillPrerequisites: []
-  skillTier: 0
+  skillTier: 1
   cost: 150
