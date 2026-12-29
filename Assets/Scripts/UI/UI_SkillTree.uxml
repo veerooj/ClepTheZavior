@@ -1,35 +1,37 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:VisualElement name="MainPanel" style="flex-grow: 1; flex-direction: row; background-color: rgba(213, 123, 238, 0.573);">
         
-        <!-- IZQUIERDA: SKILL TREE (60%) -->
-        <ui:VisualElement name="SkillTree" style="width: 60%; height: 100%; border-right-width: 2px; border-right-color: rgb(0, 0, 0); flex-direction: row; flex-wrap: wrap;">
-            
-            <!-- DINOS (50% x 50%) -->
-            <ui:VisualElement name="Dinos" style="width: 50%; height: 50%; flex-direction: row; padding: 10px; background-color: rgb(255, 254, 198);">
-                <ui:VisualElement name="DinoParty" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
-                <ui:VisualElement name="DinCoin" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
-                <ui:VisualElement name="24kDino" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
-            </ui:VisualElement>
+       <!-- IZQUIERDA: SKILL TREE (60%) -->
+<ui:VisualElement name="SkillTree" style="width: 60%; height: 100%; border-right-width: 2px; border-right-color: rgb(0, 0, 0); flex-direction: row; flex-wrap: wrap;">
+    
+    <!-- 1. DINOS (50% x 50%) -->
+    <ui:VisualElement name="Dinos" style="width: 50%; height: 50%; flex-direction: row; padding: 10px; background-color: rgb(255, 254, 198);">
+        <ui:VisualElement name="DinoParty" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
+        <ui:VisualElement name="DinCoin" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
+        <ui:VisualElement name="Shinysaur" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
+    </ui:VisualElement>
 
-            <!-- PLAYER (50% x 50%) -->
-            <ui:VisualElement name="Player" style="width: 50%; height: 50%; flex-direction: row; padding: 10px; background-color: rgb(175, 255, 181);">
-                <ui:VisualElement name="ZoubleJump" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
-                <ui:VisualElement name="ZetPack" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
-                <ui:VisualElement name="ClepRescue" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
-            </ui:VisualElement>
+    <!-- 2. CLEP (50% x 50%) -->
+    <ui:VisualElement name="Clep" style="width: 50%; height: 50%; flex-direction: row; padding: 10px; background-color: rgb(175, 255, 181);">
+        <ui:VisualElement name="ZoubleJump" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
+        <ui:VisualElement name="Zrun" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
+        <ui:VisualElement name="ClepRezcue" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
+    </ui:VisualElement>
 
-            <!-- GUN (50% x 50%) -->
-            <ui:VisualElement name="Gun" style="width: 50%; height: 50%; flex-direction: row; padding: 10px; background-color: rgb(112, 156, 249);">
-                <ui:VisualElement name="Capazity_1_4" style="width: 50%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
-                <ui:VisualElement name="Capazity_5_8" style="width: 50%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
-            </ui:VisualElement>
+    <!-- 3. GUN (50% x 50%) -->
+    <ui:VisualElement name="Gun" style="width: 50%; height: 50%; flex-direction: row; padding: 10px; background-color: rgb(112, 156, 249);">
+        <ui:VisualElement name="Capazity" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
+        <ui:VisualElement name="GunLazer" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
+        <ui:VisualElement name="GunView" style="width: 33.3%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
+    </ui:VisualElement>
 
-            <!-- DOME (50% x 50%) -->
-            <ui:VisualElement name="Dome" style="width: 50%; height: 50%; flex-direction: row; padding: 10px; background-color: rgb(176, 176, 176);">
-                <ui:VisualElement name="ZaveThem" style="width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
-            </ui:VisualElement>
+    <!-- 4. RUN (50% x 50%) -->
+    <ui:VisualElement name="Run" style="width: 50%; height: 50%; flex-direction: row; padding: 10px; background-color: rgb(176, 176, 176);">
+        <ui:VisualElement name="ZaveThem" style="width: 50%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
+        <ui:VisualElement name="Time" style="width: 50%; height: 100%; flex-direction: column; align-items: center; justify-content: flex-start;"/>
+    </ui:VisualElement>
 
-        </ui:VisualElement>
+</ui:VisualElement>
 
         <!-- DERECHA: SKILL PANEL (40%) -->
         <ui:VisualElement name="Skill" style="width: 40%; height: 100%; background-color: rgba(255, 255, 255, 0.85); flex-direction: column;">

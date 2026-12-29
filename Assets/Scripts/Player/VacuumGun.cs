@@ -49,7 +49,9 @@ public class VacuumGun : MonoBehaviour
             m_raycastSpot = Camera.main.transform;
         if (SkillManager.Instance != null)
         {
-            m_maxCapacity += Mathf.RoundToInt(SkillManager.Instance.gunCapacity);
+            m_maxCapacity = Mathf.RoundToInt(m_maxCapacity * SkillManager.Instance.gunCapacityMultiplier);
+            m_suctionRadius *= SkillManager.Instance.gunLazerMultiplier;
+            m_suctionAngle *= SkillManager.Instance.gunViewMultiplier;
         }
         UIRefresh();
     }
