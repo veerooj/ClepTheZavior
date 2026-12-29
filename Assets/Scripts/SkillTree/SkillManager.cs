@@ -38,6 +38,16 @@ namespace SkillTree
         public float dinoValueMultiplier => _dinoValueMultiplier;
         public float dinoShinyMultiplier => _dinoShinyMultiplier;
 
+        public float dinoLuckBonus
+        {
+            get
+            {
+                if (_dinoShinyMultiplier <= 1f) return 0f;
+                // Tier 1 (1.5x) -> +4 pts | Tier 3 (2.5x) -> +9 pts | Tier 6 (5.0x) -> +16 pts
+                return (_dinoShinyMultiplier - 1f) * 4f;
+            }
+        }
+
         public bool isDoubleJump => _playerDoubleJump > 0;
         public bool canRun => _playerCanRun > 0;
         public float playerStaminaMultiplier => _playerStaminaMultiplier;
