@@ -5,7 +5,6 @@ using UnityEngine.UIElements;
 
 public class BasketDino : MonoBehaviour
 {
-    private UIDocument _uiDocument;
     public UIDocument UIDocument;
     private Label _dinoMoneyLabel;
     private void Start()

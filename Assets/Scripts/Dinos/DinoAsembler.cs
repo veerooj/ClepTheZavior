@@ -24,6 +24,14 @@ public class DinoAssembler : MonoBehaviour
    [SerializeField] private List<Material> m_materials;
    [SerializeField, Min(0)] private List<float> m_multipliers;
    [SerializeField, Range(0,100)] private int cameoChance;
+   public float ordinaryChance;
+   public float oddChance;
+   public float strangeChance;
+   public float insaneChance;
+   public float majesticChance;
+   public float goldChance;
+   public float diamondChance;
+   
    [Header("Refs")]
    private SkillManager _skillManager;
 
@@ -50,19 +58,19 @@ public class DinoAssembler : MonoBehaviour
    {
          int chance = Random.Range(0, 101);
          Rarities rarity;
-         if (chance < 40)
+         if (chance < ordinaryChance)
             rarity = Rarities.Ordinary;
-         else if (chance < 65)
+         else if (chance < oddChance)
             rarity = Rarities.Odd;
-         else if (chance < 80)
+         else if (chance < strangeChance)
             rarity = Rarities.Strange;
-         else if (chance < 90)
+         else if (chance < insaneChance)
             rarity = Rarities.Insane;
-         else if (chance < 95)
+         else if (chance < majesticChance)
             rarity = Rarities.Majestic;
-         else if (chance < 98)
+         else if (chance < goldChance)
             rarity = Rarities.Gold;
-         else if (chance < 100)
+         else if (chance < diamondChance)
             rarity = Rarities.Diamond;
          else
             rarity = Rarities.Galactical;
