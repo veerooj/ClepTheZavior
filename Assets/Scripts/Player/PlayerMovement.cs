@@ -14,6 +14,18 @@ public class PlayerMovement : MonoBehaviour
     [Header("Movement")]
     [SerializeField, Range(1f, 10f)]
     private float moveSpeed = 5f;
+    [SerializeField, Range(1f, 20f)]
+    private float sprintSpeed = 8f;
+    private float _speedMultiplier = 1f;
+    private bool _isSprinting;
+    [Header("Stamina")]
+    [SerializeField] private float maxStamina = 100f;
+    [SerializeField] private float staminaDrain = 20f;
+    [SerializeField] private float staminaRegeneration = 15f;
+    [SerializeField] private float staminaRegenDelay = 1f;
+
+    private float _currentStamina;
+    private float _staminaRegenTimer;
 
     [Header("Rotation")]
     [SerializeField, Range(20f, 360f)]
@@ -71,13 +83,14 @@ public class PlayerMovement : MonoBehaviour
         {
             _hasDoubleJump = SkillManager.Instance.isDoubleJump;
         }
+        _currentStamina = maxStamina;
     }
 
     private void Update()
     {
         _moveInput = InputManager.Instance.GetMoveInput();
         _lookInput = InputManager.Instance.GetLookInput();
-
+        HandleStamina();
         UpdateJumpBuffer();
         ApplyCameraRotation();
     }
@@ -128,21 +141,49 @@ public class PlayerMovement : MonoBehaviour
 
     private void ApplyMovement(Vector3 upDirection)
     {
-        Vector3 moveDirection =
-            transform.right * _moveInput.x +
-            transform.forward * _moveInput.y;
+        Vector3 moveDirection = transform.right * _moveInput.x + transform.forward * _moveInput.y;
+
         moveDirection = Vector3.ProjectOnPlane(moveDirection, upDirection);
 
-        if (moveDirection.sqrMagnitude > 1f)
-            moveDirection.Normalize();
+        if (moveDirection.sqrMagnitude > 1f) moveDirection.Normalize();
 
         Vector3 velocity = _rb.linearVelocity;
 
         Vector3 radialVelocity = Vector3.Project(velocity, upDirection);
 
-        Vector3 tangentVelocity = moveDirection * moveSpeed;
+        float currentSpeed = (_isSprinting ? sprintSpeed : moveSpeed) * _speedMultiplier;
+        Vector3 tangentVelocity = moveDirection * currentSpeed;
 
         _rb.linearVelocity = tangentVelocity + radialVelocity;
+    }
+    private void HandleStamina()
+    {
+        if (_isSprinting && _currentStamina > 0f)
+        {
+            _currentStamina -= staminaDrain * Time.deltaTime;
+            _staminaRegenTimer = staminaRegenDelay;
+            if (_currentStamina <= 0f)
+            {
+                _currentStamina = 0f;
+                _isSprinting = false;
+            }
+        }
+        else
+        {
+            if (_staminaRegenTimer > 0f)
+            {
+                _staminaRegenTimer -= Time.deltaTime;
+            }
+            else
+            {
+                _currentStamina += staminaRegeneration * Time.deltaTime;
+                _currentStamina = Mathf.Clamp(_currentStamina, 0f, maxStamina);
+            }
+        }
+    }
+    public void SetSpeedMultiplier(float multiplier)
+    {
+        _speedMultiplier = multiplier;
     }
 
     private void ApplyJump(Vector3 upDirection)
@@ -205,13 +246,33 @@ public class PlayerMovement : MonoBehaviour
     private void OnEnable()
     {
         if (InputManager.Instance != null)
+        {
             InputManager.Instance.Jump += OnJump;
+
+            InputManager.Instance.SprintPerformed += OnSprint;
+            InputManager.Instance.SprintCancelled += OnSprintCancel;
+        }
     }
 
     private void OnDisable()
     {
         if (InputManager.Instance != null)
+        {
             InputManager.Instance.Jump -= OnJump;
+
+            InputManager.Instance.SprintPerformed -= OnSprint;
+            InputManager.Instance.SprintCancelled -= OnSprintCancel;
+        }
+    }
+    private void OnSprint()
+    {
+        if (_currentStamina > 0f)
+            _isSprinting = true;
+    }
+
+    private void OnSprintCancel()
+    {
+        _isSprinting = false;
     }
 
     private void OnJump()
