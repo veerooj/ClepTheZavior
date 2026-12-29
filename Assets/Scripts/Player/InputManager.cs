@@ -8,8 +8,7 @@ public class InputManager : MonoBehaviour
 
     private PlayerInputActions inputActions;
 
-    public Action Jump, FirePerformed, FireCancelled, SuckPerformed, SuckCancelled;
-
+    public Action Jump, FirePerformed, FireCancelled, SuckPerformed, SuckCancelled, SprintPerformed, SprintCancelled;
     private void Awake()
     {
         if (Instance == null)
@@ -21,6 +20,15 @@ public class InputManager : MonoBehaviour
         inputActions = new PlayerInputActions();
         inputActions.Enable();
         inputActions.UI.Enable();
+    }
+    private void OnSprintPerformed(UnityEngine.InputSystem.InputAction.CallbackContext context)
+    {
+        SprintPerformed?.Invoke();
+    }
+
+    private void OnSprintCancelled(UnityEngine.InputSystem.InputAction.CallbackContext context)
+    {
+        SprintCancelled?.Invoke();
     }
 
     private void OnJumpPerformed(UnityEngine.InputSystem.InputAction.CallbackContext context)
@@ -58,6 +66,8 @@ public class InputManager : MonoBehaviour
 
     private void OnEnable()
     {
+        inputActions.Player.Sprint.performed += OnSprintPerformed;
+        inputActions.Player.Sprint.canceled += OnSprintCancelled;
         inputActions.Player.Jump.performed += OnJumpPerformed;
         inputActions.Player.Fire.performed += OnFirePerformed;
         inputActions.Player.Fire.canceled += OnFireCancelled;
@@ -67,6 +77,8 @@ public class InputManager : MonoBehaviour
 
     private void OnDisable()
     {
+        inputActions.Player.Sprint.performed -= OnSprintPerformed;
+        inputActions.Player.Sprint.canceled -= OnSprintCancelled;
         inputActions.Player.Jump.performed -= OnJumpPerformed;
         inputActions.Player.Fire.performed -= OnFirePerformed;
         inputActions.Player.Fire.canceled -= OnFireCancelled;
