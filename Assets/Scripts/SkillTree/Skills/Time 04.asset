@@ -16,15 +16,16 @@ MonoBehaviour:
   branch: 10
   UpgradeData:
   - StatType: 11
-    skillIncreaseAmount: 2
+    skillIncreaseAmount: 2.5
     isMultiplier: 1
   IsAbility: 0
-  skillName: Time III
+  skillName: Time IV
   overwriteDescription: 0
-  skillDescription: Time III increases roundTimeMultiplier by 2.
+  skillDescription: Time IV increases roundTimeMultiplier by 2,5.
   skillIcon: {fileID: 0}
   SkillPrerequisites:
   - {fileID: 11400000, guid: ae0bdc8f355c3a045ab424fa5a159a03, type: 2}
   - {fileID: 11400000, guid: 4a4f8b77d12a3b34f8cc493802462d76, type: 2}
-  skillTier: 3
-  cost: 1000
+  - {fileID: 11400000, guid: cfeeb911c2c2b3a4bb4a06ea097a1a80, type: 2}
+  skillTier: 4
+  cost: 3000
