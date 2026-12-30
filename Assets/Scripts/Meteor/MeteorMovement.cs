@@ -3,63 +3,76 @@ using UnityEngine.Events;
 
 public class MeteorMovement : MonoBehaviour
 {
-    [Header("Positions")]
-    [SerializeField] private Vector3 initialPosition;
-    [SerializeField] private Vector3 finalPosition;
+    [SerializeField] private Transform planetCenter;
+    [SerializeField] private Vector3 approachDirection = Vector3.up;
+    [SerializeField] private float startDistance = 900f;
+    [SerializeField] private float impactDistance = 20f;
     
-    [Header("Time of Movement")]
-    [SerializeField] private float duration = 5f;
-    [SerializeField] private bool startOnEnable = true;
     
+    [Header("Scale Progression")]
+    [SerializeField] private Vector3 initialScale = new Vector3(15f, 15f, 15f);
+    [SerializeField] private Vector3 finalScale = new Vector3(350f, 350f, 350f);
+    
+    
+    [Tooltip("1 = linear grow; 1.5 - 2 = grows and accelerates rapidly on final time")]
+    [SerializeField] private float approachExponent = 2.2f;
+    
+    [Header("Rotation")]
     [SerializeField] private Vector3 rotationSpeed = new Vector3(30f, 45f, 15f);
     
     public UnityEvent OnMeteorArrived;
-
-    private float _timer;
-    private bool _isMoving;
+    private bool _arrivedTriggered = false;
     
-    private void OnEnable()
+    
+    private Vector3 GetStartPos()
     {
-        if (startOnEnable)
-        {
-            StartMeteor();
-        }
+        Vector3 center = planetCenter != null ? planetCenter.position : Vector3.zero;
+        return center + approachDirection.normalized * startDistance;
+    }
+
+    private Vector3 GetEndPos()
+    {
+        Vector3 center = planetCenter != null ? planetCenter.position : Vector3.zero;
+        return center + approachDirection.normalized * impactDistance;
     }
     
-    public void StartMeteor()
+    private void Start()
     {
-        _timer = 0f;
-        transform.position = initialPosition;
-        _isMoving = true;
+        transform.position = GetStartPos();
+        transform.localScale = initialScale;
     }
     
     private void Update()
     {
-        if (!_isMoving) return;
-        
         transform.Rotate(rotationSpeed * Time.deltaTime);
 
-        _timer += Time.deltaTime;
-        float progress = Mathf.Clamp01(_timer / duration);
-        
-        transform.position = Vector3.Lerp(initialPosition, finalPosition, progress);
+        if (RoundTimer.Instance == null) return;
 
-        if (progress >= 1f)
+        float rawProgress = RoundTimer.Instance.RoundProgress;
+        float curvedProgress = Mathf.Pow(rawProgress, approachExponent);
+
+        transform.position = Vector3.Lerp(GetStartPos(), GetEndPos(), curvedProgress);
+        transform.localScale = Vector3.Lerp(initialScale, finalScale, curvedProgress);
+
+        if (rawProgress >= 1f && !_arrivedTriggered)
         {
-            _isMoving = false;
+            _arrivedTriggered = true;
             OnMeteorArrived?.Invoke();
         }
     }
     
     private void OnDrawGizmosSelected()
     {
+        Vector3 start = GetStartPos();
+        Vector3 end = GetEndPos();
+
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(initialPosition, 0.5f);
+        Gizmos.DrawWireSphere(start, initialScale.x * 0.5f);
 
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(finalPosition, 0.5f);
+        Gizmos.DrawWireSphere(end, finalScale.x * 0.5f);
 
         Gizmos.color = Color.white;
-        Gizmos.DrawLine(initialPosition, finalPosition);
+        Gizmos.DrawLine(start, end);
     }
 }

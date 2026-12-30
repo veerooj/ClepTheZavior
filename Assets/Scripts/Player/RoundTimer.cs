@@ -12,11 +12,13 @@ public class RoundTimer : MonoBehaviour
     [SerializeField] private string skillTreeSceneName = "SkillTree";
     
     private float _timeRemaining;
+    private float _totalDuration;
     private bool _isPlayerInBase = false;
     private bool _roundEnded = false;
     private int _unbankedRoundCoins = 0;
     
     public float TimeRemaining => _timeRemaining;
+    public float RoundProgress => _totalDuration > 0f ? 1f - Mathf.Clamp01(_timeRemaining / _totalDuration) : 0f;
     public int UnbankedCoins => _unbankedRoundCoins;
     public bool IsPlayerInBase => _isPlayerInBase;
     
@@ -32,9 +34,11 @@ public class RoundTimer : MonoBehaviour
     
     private void Start()
     {
-        _timeRemaining = roundDuration;
+        _totalDuration = roundDuration;
         if (SkillManager.Instance != null)
-            _timeRemaining *= SkillManager.Instance.roundTimeMultiplier;
+            _totalDuration *= SkillManager.Instance.roundTimeMultiplier;
+
+        _timeRemaining = _totalDuration;
     }
 
     private void Update()

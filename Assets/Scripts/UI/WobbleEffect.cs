@@ -37,6 +37,7 @@ public class WobbleEffect : MonoBehaviour
         ResetMaterial();
     }
     
+    //esto es para testeo, quitar en la alpha
     private void Update()
     {
         if (Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame)
