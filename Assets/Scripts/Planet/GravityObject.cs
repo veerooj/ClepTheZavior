@@ -7,6 +7,7 @@ public class GravityObject : MonoBehaviour
     public bool rotate;
     public bool shouldrotate;
     [Range(1,5)] public int capacityCost;
+    [SerializeField] public float value = 0;
     private DinoBasics dinoBasics;
 
     [Header("TEMPORAL")] [SerializeField] private float timertoStand;
@@ -53,7 +54,7 @@ public class GravityObject : MonoBehaviour
 
     public void OnStand()
     {
-        if (dinoBasics != null)
+        if (dinoBasics)
         {
             dinoBasics.OnStanding();
         }

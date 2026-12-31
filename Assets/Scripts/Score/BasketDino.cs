@@ -25,5 +25,12 @@ public class BasketDino : MonoBehaviour
                 _dinoMoneyLabel.text = other.GetComponent<DinoBasics>().value.ToString();
             Destroy(other.gameObject);
         }
+        else if (other.GetComponent<GravityObject>())
+        {
+            SkillManager.Instance.GainDinoCoin(other.GetComponent<GravityObject>().value);
+            if (_dinoMoneyLabel != null)
+                _dinoMoneyLabel.text = other.GetComponent<DinoBasics>().value.ToString();
+            Destroy(other.gameObject);
+        }
     }
 }

@@ -26,7 +26,7 @@ public class TriggerDino : MonoBehaviour
 
         if (rb == null || referencePoint == null)
             return;
-
+        rb.excludeLayers = 1 << LayerMask.NameToLayer("Suckable");
         StartCoroutine(StopandGo(rb));
     }
 

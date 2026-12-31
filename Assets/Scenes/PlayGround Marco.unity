@@ -1202,6 +1202,7 @@ MonoBehaviour:
   rotate: 1
   shouldrotate: 0
   capacityCost: 1
+  value: 0
   timertoStand: 0
 --- !u!1 &196180547
 GameObject:
@@ -2748,6 +2749,7 @@ MonoBehaviour:
   rotate: 0
   shouldrotate: 0
   capacityCost: 1
+  value: 0
   timertoStand: 0
 --- !u!1001 &543843415
 PrefabInstance:
@@ -4347,6 +4349,7 @@ MonoBehaviour:
   rotate: 0
   shouldrotate: 1
   capacityCost: 1
+  value: 0
   timertoStand: 3
 --- !u!114 &833539354
 MonoBehaviour:
@@ -5423,7 +5426,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 4892f1a6d6b1b3449b6b8cf55ecbf271, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5465,7 +5468,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 11.67, y: -3.08, z: 2.11}
-  m_LocalScale: {x: 6.0629, y: 2.4087296, z: 6.0629}
+  m_LocalScale: {x: 6.3199673, y: 2.5108597, z: 6.3199673}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -9786,6 +9789,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2130792284}
   m_Mesh: {fileID: 70948873267775455, guid: a30344ca820b8904cb554e4a13560d87, type: 3}
+--- !u!4 &2135207234 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8261482190371723164, guid: 051f76ea80b31a14f88f680e41fb653d, type: 3}
+  m_PrefabInstance: {fileID: 8147010195818905673}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1462105287484131
 GameObject:
   m_ObjectHideFlags: 0
@@ -14914,6 +14922,14 @@ PrefabInstance:
     - target: {fileID: 4315503285516056482, guid: 051f76ea80b31a14f88f680e41fb653d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5349032329423156800, guid: 051f76ea80b31a14f88f680e41fb653d, type: 3}
+      propertyPath: referencePoint
+      value: 
+      objectReference: {fileID: 2135207234}
+    - target: {fileID: 5349032329423156800, guid: 051f76ea80b31a14f88f680e41fb653d, type: 3}
+      propertyPath: layerDino.m_Bits
+      value: 128
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

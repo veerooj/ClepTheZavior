@@ -51,6 +51,7 @@ public class DinoBasics : MonoBehaviour
 
    public void OnStanding()
    {
+      //_rigidbody.excludeLayers = 0;
       launched = false;
       coroutine= StartCoroutine(Moving());
    }
