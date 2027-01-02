@@ -24,6 +24,7 @@ public class DinoAssembler : MonoBehaviour
    [Header("Rarities")]
    [SerializeField] private List<Material> m_materials;
    [SerializeField, Min(0)] private List<float> m_multipliers;
+   [SerializeField] private List<Material> m_outliner;
    [SerializeField, Range(0,100)] private int cameoChance;
    
    public float ordinaryChance = 50f;
@@ -50,13 +51,13 @@ public class DinoAssembler : MonoBehaviour
       _skillManager = SkillManager.Instance;
    }
 
-   public void Assemble(DinoBasics  dinoBasics, Transform rarityTransform, Transform outfitTransform)
+   public void Assemble(DinoBasics  dinoBasics, MeshRenderer rarityMesh, Transform outfitTransform)
    {
-      RarityAssemble(dinoBasics, rarityTransform); 
+      RarityAssemble(dinoBasics, rarityMesh); 
       OutfitAssemble(outfitTransform);
    }
 
-   private void RarityAssemble(DinoBasics dinoBasics,Transform rarityTransform )
+   private void RarityAssemble(DinoBasics dinoBasics,MeshRenderer rarityMesh)
    {
       float luckBonus = 0f;
       float valueMult = 1f;
@@ -87,18 +88,17 @@ public class DinoAssembler : MonoBehaviour
          rarity = Rarities.Galactical;
       dinoBasics._rarity = rarity;
       int rarityIndex = (int)rarity;
-      rarityTransform.GetComponent<MeshRenderer>().material = m_materials[rarityIndex];
+      
+      rarityMesh.materials = m_outliner[rarityIndex] != null ? new Material[] { m_materials[rarityIndex], m_outliner[rarityIndex] } : new Material[] { m_materials[rarityIndex] };
       float rarityMult = rarityIndex < m_multipliers.Count ? m_multipliers[rarityIndex] : 1f;
       dinoBasics.value = dinoBasics.value * rarityMult * valueMult;
-      //dinoBasics.value *= m_multipliers[rarityIndex];
-      
    }
    
-   public void AssembleSpecific(DinoBasics dinoBasics, Rarities rarity, Transform rarityTransform, Transform outfitTransform)
+   public void AssembleSpecific(DinoBasics dinoBasics, Rarities rarity, MeshRenderer rarityMesh, Transform outfitTransform)
    {
       int rarityIndex = (int)rarity;
       dinoBasics._rarity = rarity;
-      rarityTransform.GetComponent<MeshRenderer>().material = m_materials[rarityIndex];
+      rarityMesh.materials = m_outliner[rarityIndex] != null ? new Material[] { m_materials[rarityIndex], m_outliner[rarityIndex] } : new Material[] { m_materials[rarityIndex] };
       float rarityMult = rarityIndex < m_multipliers.Count ? m_multipliers[rarityIndex] : 1f;
       dinoBasics.value *= rarityMult;
       OutfitAssemble(outfitTransform);

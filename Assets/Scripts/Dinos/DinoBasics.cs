@@ -27,8 +27,9 @@ public class DinoBasics : MonoBehaviour
    {
       if (shouldAssemble)
       {
-         DinoAssembler.Instance.Assemble(this, transform.GetChild(0), transform.GetChild(1));
-         transform.GetChild(0).GetComponent<MeshRenderer>().material.color += localColor;
+         MeshRenderer rarityTransform = transform.GetChild(0).GetComponent<MeshRenderer>();
+         DinoAssembler.Instance.Assemble(this, rarityTransform, transform.GetChild(1));
+         rarityTransform.material.color += localColor;
       }
 
       coroutine=StartCoroutine(Moving());

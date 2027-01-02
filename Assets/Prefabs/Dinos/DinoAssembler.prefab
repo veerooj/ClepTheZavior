@@ -62,4 +62,20 @@ MonoBehaviour:
   - 1.7
   - 2
   - 3
+  m_outliner:
+  - {fileID: 0}
+  - {fileID: 2100000, guid: 88987db95f743d845bd73c737d3cab88, type: 2}
+  - {fileID: 2100000, guid: 0067057a99af73f4e941ca21ea0fb89a, type: 2}
+  - {fileID: 2100000, guid: 68ff8bec0103f344fa7f68d9147145cc, type: 2}
+  - {fileID: 2100000, guid: 08403a47d8d0ed54da747f7867b913b4, type: 2}
+  - {fileID: 2100000, guid: 5f472382fc502584e8ca05e442e38ba4, type: 2}
+  - {fileID: 2100000, guid: 466bad8486a23db46a70f612f10fe275, type: 2}
+  - {fileID: 2100000, guid: 4fba9d11d74634d49ba621e9bac2eb0e, type: 2}
   cameoChance: 1
+  ordinaryChance: 40
+  oddChance: 55
+  strangeChance: 65
+  insaneChance: 70
+  majesticChance: 85
+  goldChance: 90
+  diamondChance: 100

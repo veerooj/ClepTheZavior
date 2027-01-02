@@ -65,7 +65,7 @@ public class DinoFusionLake : MonoBehaviour
         GameObject newDino = Instantiate(prefab, spawnPoint.position, spawnPoint.rotation);
         DinoBasics basics = newDino.GetComponent<DinoBasics>();
         basics.shouldAssemble = false;
-        DinoAssembler.Instance.AssembleSpecific(basics, (Rarities)nextIndex, newDino.transform.GetChild(0), newDino.transform.GetChild(1));
+        DinoAssembler.Instance.AssembleSpecific(basics, (Rarities)nextIndex, newDino.transform.GetChild(0).GetComponent<MeshRenderer>(), newDino.transform.GetChild(1));
         Rigidbody rb = newDino.GetComponent<Rigidbody>();
 
         if (rb != null)
