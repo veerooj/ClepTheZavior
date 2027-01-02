@@ -5,13 +5,14 @@ using UnityEngine;
 public class DinoBasics : MonoBehaviour
 {
    
+   
    private SkillManager _skillManager;
    private Rigidbody _rigidbody;
    [SerializeField]private float movingCooldownMin,movingCooldownMax,rotateCooldownMin,rotateCooldownMax,rotatingForce, movingForce;
    [SerializeField] public float value;
    [SerializeField] private Color localColor;
-   [SerializeField] private bool shouldAssemble = true;
-   private Rarities _rarity;
+   public bool shouldAssemble = true;
+   public Rarities _rarity;
    [HideInInspector]
    public bool launched;
    

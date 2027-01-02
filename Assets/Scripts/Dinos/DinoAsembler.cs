@@ -85,7 +85,7 @@ public class DinoAssembler : MonoBehaviour
          rarity = Rarities.Diamond;
       else
          rarity = Rarities.Galactical;
-      
+      dinoBasics._rarity = rarity;
       int rarityIndex = (int)rarity;
       rarityTransform.GetComponent<MeshRenderer>().material = m_materials[rarityIndex];
       float rarityMult = rarityIndex < m_multipliers.Count ? m_multipliers[rarityIndex] : 1f;
@@ -93,6 +93,17 @@ public class DinoAssembler : MonoBehaviour
       //dinoBasics.value *= m_multipliers[rarityIndex];
       
    }
+   
+   public void AssembleSpecific(DinoBasics dinoBasics, Rarities rarity, Transform rarityTransform, Transform outfitTransform)
+   {
+      int rarityIndex = (int)rarity;
+      dinoBasics._rarity = rarity;
+      rarityTransform.GetComponent<MeshRenderer>().material = m_materials[rarityIndex];
+      float rarityMult = rarityIndex < m_multipliers.Count ? m_multipliers[rarityIndex] : 1f;
+      dinoBasics.value *= rarityMult;
+      OutfitAssemble(outfitTransform);
+   }
+
 
    private void OutfitAssemble(Transform outfitTransform)
    {
